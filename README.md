@@ -1,200 +1,149 @@
 # Digital Process Support System
 
-Enterprise-style internal workflow system simulation designed to demonstrate business process analysis, system architecture thinking, and structured data design.
+Data operations and workflow-monitoring case study built with synthetic data. The project demonstrates how operational requests can be captured, validated, stored, audited, and prepared for business intelligence reporting.
 
-This project models how an organization could manage internal service requests through a structured digital workflow including submission, approval processes, data tracking, and system documentation.
+> Portfolio project only. It is not connected to an employer, production system, or proprietary dataset.
 
-The goal is to showcase **Business Analyst and ERP-oriented system design thinking**, bridging business requirements with technical system structure.
+## Project status
 
----
+| Area | Status |
+|---|---|
+| Business and functional requirements | Complete |
+| Process and use-case modelling | Complete |
+| Relational database design | Complete |
+| Synthetic analytical dataset | Complete |
+| Automated data-quality validation | Complete |
+| SQL KPI queries | Complete |
+| Power BI dashboard | Planned extension |
+| Production application and deployment | Out of scope |
 
-# Project Overview
+The repository contains a working data layer and validation workflow. It does **not** claim to be a deployed enterprise application.
 
-Organizations frequently handle internal requests such as:
+## Business problem
 
-- Administrative requests  
-- IT support requests  
-- Departmental approvals  
-- Process tracking  
+Internal service requests are often handled through email and manual files. This creates inconsistent classifications, limited status visibility, weak auditability, and difficulty measuring processing performance.
 
-Many organizations struggle with:
+The proposed system provides a structured workflow for:
 
-- Lack of workflow transparency  
-- Manual request handling  
-- Poor data visibility  
-- Delayed approvals  
+- submitting and classifying requests;
+- assigning departments and priorities;
+- recording status history and approval decisions;
+- identifying invalid or incomplete records;
+- monitoring volume, backlog, processing time, and SLA performance.
 
-This project simulates a **Digital Process Support System** that structures these workflows into a centralized digital platform.
+## Data workflow
 
----
+```mermaid
+flowchart LR
+    A[Synthetic request data] --> B[Python validation]
+    B --> C[SQL operational model]
+    C --> D[Quality and audit records]
+    D --> E[BI-ready reporting layer]
+```
 
-# System Architecture
+## Implemented components
 
-The system design follows a simplified enterprise workflow model.
+### Data model
 
-User  
-↓  
-Request Submission Interface  
-↓  
-Workflow Processing  
-↓  
-Department Review  
-↓  
-Approval / Rejection  
-↓  
-Status Tracking & Data Storage  
+The MySQL/MariaDB-compatible schema includes:
 
-The architecture reflects how internal systems structure operational workflows within organizations.
+- users, departments, request types, and statuses;
+- operational requests and status history;
+- approval decisions;
+- ETL run logging;
+- data-quality issue logging.
 
----
+The schema is available in [`Database/digital_process_support_schema.sql`](Database/digital_process_support_schema.sql). KPI and operational monitoring queries are in [`Database/analytics_queries.sql`](Database/analytics_queries.sql).
 
-# Repository Structure
+### Synthetic dataset
 
-    Database/
-        Data_Dictionary.xlsx
-        digital_process_support_schema.sql
+[`data/sample_requests.csv`](data/sample_requests.csv) contains 120 deterministic synthetic requests with:
 
-    Diagrams/
-        ERD_DatabaseStructure.drawio
-        Digital_Process_Support_UseCaseDiagram.drawio
+- department and request type;
+- priority and lifecycle status;
+- submission and decision timestamps;
+- processing hours;
+- SLA thresholds suitable for operational reporting.
 
-    Prototype/
-        FIGMA_Login_Screen.png
-        FIGMA_Student_Dashboard.png
-        FIGMA_Submit_Request_Screen.png
+No real personal, university, customer, retailer, or employer data is used.
 
-    Requirements/
-        Business_Requirements_Document.docx
-        Functional_Requirements_Specification.docx
-        Use_Case_Details.docx
+### Data-quality validation
 
-    Report/
-        Digital_Process_Support_Project_Report.docx
+The validator checks:
 
----
+- unique request identifiers;
+- required fields and allowed values;
+- valid lifecycle status and priority values;
+- valid department and request-type combinations;
+- SLA values aligned with the governed request-type reference;
+- decision dates for terminal requests;
+- chronological consistency;
+- processing-hour consistency;
+- SLA breaches as operational warnings.
 
-# System Diagrams
+Run the validation:
 
-### Entity Relationship Diagram
+```bash
+python3 src/validate_dataset.py data/sample_requests.csv --json-output reports/data_quality_summary.json
+```
 
-![ERD](Diagrams/ERD_DatabaseStructure.png)
+Run the automated tests:
 
-This diagram illustrates the data structure supporting the request lifecycle and system entities.
+```bash
+python3 -m unittest discover -s tests -v
+```
 
----
+GitHub Actions runs both checks on every push and pull request.
 
-# UI Prototype
+## Reporting scope
 
-The system interface was prototyped in Figma to demonstrate user interaction.
+The dataset and SQL queries support the following KPIs:
 
-### Login Screen
+- total request volume;
+- current backlog;
+- average processing time;
+- SLA compliance rate;
+- requests by department, priority, and status;
+- monthly throughput;
+- data-quality exception count.
 
-![Login Screen](Prototype/FIGMA_Login_Screen.png)
+A Power BI dashboard is a planned extension. No dashboard is presented as complete until the actual report, measures, and screenshots are committed.
 
-### User Dashboard
+## Repository structure
 
-![Dashboard](Prototype/FIGMA_Student_Dashboard.png)
+```text
+Database/       SQL schema, analytical queries, and data dictionary
+Diagrams/       Editable process, use-case, and ERD sources plus PNG exports
+Requirements/   Business requirements, functional requirements, and use cases
+Report/         Current project report in DOCX and PDF
+data/           Synthetic sample data
+docs/           Requirements-to-implementation traceability
+reports/        Generated data-quality summary
+src/            Data generation and validation scripts
+tests/          Automated validation tests
+.github/        Continuous-integration workflow
+```
 
-The prototype demonstrates how users would interact with the request system.
+## Design documentation
 
----
+- [`Requirements/Business_Requirements_Document.docx`](Requirements/Business_Requirements_Document.docx)
+- [`Requirements/Functional_Requirements_Specification.docx`](Requirements/Functional_Requirements_Specification.docx)
+- [`Requirements/Use_Case_Details.docx`](Requirements/Use_Case_Details.docx)
+- [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)
+- [`Report/Digital_Process_Support_Project_Report.pdf`](Report/Digital_Process_Support_Project_Report.pdf)
 
-# Business Perspective
+## Scope and limitations
 
-The project models a simplified internal workflow platform that could support operational processes such as:
+This is a portfolio case study focused on systems analysis, data operations, SQL, data quality, and reporting readiness. Authentication, notifications, a production backend, and live deployment are intentionally outside the current scope.
 
-- Request management  
-- Workflow approvals  
-- Department coordination  
-- Process monitoring  
+## Author
 
-This reflects how internal systems support administrative operations within organizations.
+**Panagiotis Zois**<br>
+Senior Data Management Analyst, MSc ICT<br>
+Focus: Data Operations, Data Quality, BI, SQL, and process automation
 
----
+[LinkedIn](https://www.linkedin.com/in/panagiotiszois)
 
-# System Perspective
+## License
 
-The system architecture includes:
-
-- Business Requirements definition  
-- Functional Requirements specification  
-- Use Case modeling  
-- Database schema design  
-- UI prototype  
-- System documentation  
-
-This simulates the early design phase of enterprise systems before implementation.
-
----
-
-# Data Perspective
-
-The project includes a structured database schema designed to support request lifecycle management.
-
-Key entities include:
-
-- Users  
-- Requests  
-- Departments  
-- Request Types  
-- Request Status  
-
-A data dictionary is included to document field definitions and data structure.
-
----
-
-# Process Perspective
-
-The modeled process flow includes:
-
-1. User submits a request  
-2. Request is categorized and assigned  
-3. Department reviews the request  
-4. Decision is recorded (Approved / Rejected)  
-5. Request status is updated  
-6. Data is stored for monitoring and reporting  
-
-This reflects a simplified workflow automation scenario.
-
----
-
-# Project Report
-
-A full project report is included containing:
-
-- System overview  
-- Requirements analysis  
-- Process modeling  
-- Database design  
-- System documentation  
-
----
-
-# Author
-
-**Panagiotis Zois**
-
-MSc Student in Information & Communication Technology  
-Background in Business Administration  
-
-Interested in:
-
-- ERP systems  
-- Business process optimization  
-- Data-driven operations  
-
-LinkedIn  
-https://www.linkedin.com/in/panagiotiszois
-
----
-
-# Purpose of the Project
-
-This project was created as a **portfolio case study** to demonstrate skills relevant to roles such as:
-
-- Business Analyst  
-- ERP Consultant  
-- Process Analyst  
-- Systems Analyst  
-
-The focus is on **structured thinking around business processes and system design**, rather than full software implementation.
+This project is available under the MIT License.

@@ -1,0 +1,24 @@
+digraph ProcessFlow {
+  graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.45", fontname="Arial"];
+  node [shape=box, style="rounded,filled", fillcolor="#F7FAFC", color="#336B87", fontname="Arial", fontsize=11, margin="0.16,0.10"];
+  edge [color="#557F97", penwidth=1.5, arrowsize=0.75, fontname="Arial", fontsize=9];
+
+  start [shape=circle, label="Start", fillcolor="#E2F0D9", color="#548235"];
+  submit [label="Submit request"];
+  validate [label="Validate required fields\nand reference values"];
+  route [label="Classify and route\nto department"];
+  review [label="Review and process request"];
+  decision [shape=diamond, label="Decision?", fillcolor="#FFF2CC", color="#BF9000"];
+  complete [label="Set status to Completed", fillcolor="#E2F0D9", color="#548235"];
+  reject [label="Set status to Rejected", fillcolor="#FCE4D6", color="#C65911"];
+  log [label="Record status history,\nprocessing time, and audit data"];
+  monitor [label="Run data-quality checks\nand update KPI layer", fillcolor="#DDEBF7", color="#336B87"];
+  end [shape=doublecircle, label="End", fillcolor="#F2F2F2", color="#666666"];
+
+  start -> submit -> validate -> route -> review -> decision;
+  decision -> complete [label="Approved"];
+  decision -> reject [label="Rejected"];
+  complete -> log;
+  reject -> log;
+  log -> monitor -> end;
+}

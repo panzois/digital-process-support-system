@@ -1,172 +1,186 @@
--- Digital Process Support – Internal Systems
--- Database Schema (MySQL / MariaDB compatible)
--- Author: Panagiotis Zois, MSc ICT | Business Analyst 
+-- Digital Process Support System
+-- MySQL / MariaDB compatible operational data model
+-- Author: Panagiotis Zois, Senior Data Management Analyst | MSc ICT
 
--- =========================
--- 1) Create Database
--- =========================
 CREATE DATABASE IF NOT EXISTS digital_process_support
   DEFAULT CHARACTER SET utf8mb4
   DEFAULT COLLATE utf8mb4_unicode_ci;
 
 USE digital_process_support;
 
--- =========================
--- 2) Drop tables (safe re-run)
--- =========================
+SET FOREIGN_KEY_CHECKS = 0;
+DROP TABLE IF EXISTS data_quality_issues;
+DROP TABLE IF EXISTS etl_runs;
 DROP TABLE IF EXISTS approvals;
+DROP TABLE IF EXISTS request_status_history;
 DROP TABLE IF EXISTS requests;
 DROP TABLE IF EXISTS statuses;
+DROP TABLE IF EXISTS request_types;
+DROP TABLE IF EXISTS departments;
 DROP TABLE IF EXISTS users;
+SET FOREIGN_KEY_CHECKS = 1;
 
--- =========================
--- 3) Users
--- =========================
 CREATE TABLE users (
-  user_id      INT AUTO_INCREMENT PRIMARY KEY,
-  full_name    VARCHAR(120) NOT NULL,
-  email        VARCHAR(160) NOT NULL UNIQUE,
-  role         ENUM('STUDENT','SECRETARIAT','ADMIN') NOT NULL,
-  created_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+  user_id           BIGINT AUTO_INCREMENT PRIMARY KEY,
+  external_user_ref VARCHAR(40) NOT NULL UNIQUE,
+  full_name         VARCHAR(120) NOT NULL,
+  email             VARCHAR(160) NOT NULL UNIQUE,
+  role              ENUM('REQUESTER','PROCESSOR','SUPERVISOR','ADMIN') NOT NULL,
+  created_at        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- =========================
--- 4) Statuses
--- =========================
+CREATE TABLE departments (
+  department_id   INT AUTO_INCREMENT PRIMARY KEY,
+  department_code VARCHAR(20) NOT NULL UNIQUE,
+  department_name VARCHAR(100) NOT NULL UNIQUE,
+  active_flag     BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB;
+
+CREATE TABLE request_types (
+  request_type_id   INT AUTO_INCREMENT PRIMARY KEY,
+  request_type_code VARCHAR(30) NOT NULL UNIQUE,
+  request_type_name VARCHAR(100) NOT NULL,
+  default_sla_hours INT NOT NULL,
+  active_flag       BOOLEAN NOT NULL DEFAULT TRUE,
+  CONSTRAINT chk_request_type_sla CHECK (default_sla_hours > 0)
+) ENGINE=InnoDB;
+
 CREATE TABLE statuses (
-  status_id    INT AUTO_INCREMENT PRIMARY KEY,
-  status_name  VARCHAR(40) NOT NULL UNIQUE
+  status_id   INT AUTO_INCREMENT PRIMARY KEY,
+  status_code VARCHAR(30) NOT NULL UNIQUE,
+  status_name VARCHAR(60) NOT NULL,
+  is_terminal BOOLEAN NOT NULL DEFAULT FALSE
 ) ENGINE=InnoDB;
 
--- =========================
--- 5) Requests
--- =========================
 CREATE TABLE requests (
-  request_id       INT AUTO_INCREMENT PRIMARY KEY,
-  user_id          INT NOT NULL,
-  request_type     ENUM('CERTIFICATE','ABSENCE','GRADE_APPEAL','OTHER') NOT NULL,
-  description      TEXT NULL,
-  submission_date  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  status_id        INT NOT NULL,
+  request_id        BIGINT AUTO_INCREMENT PRIMARY KEY,
+  requester_id      BIGINT NOT NULL,
+  department_id     INT NOT NULL,
+  request_type_id   INT NOT NULL,
+  priority          ENUM('LOW','MEDIUM','HIGH','URGENT') NOT NULL DEFAULT 'MEDIUM',
+  description       TEXT NOT NULL,
+  submitted_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  resolved_at       DATETIME NULL,
+  current_status_id INT NOT NULL,
+  source_system     VARCHAR(50) NOT NULL DEFAULT 'PORTFOLIO_SIMULATION',
+  created_at        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
-  CONSTRAINT fk_requests_user
-    FOREIGN KEY (user_id) REFERENCES users(user_id)
-    ON UPDATE CASCADE
-    ON DELETE RESTRICT,
-
+  CONSTRAINT fk_requests_requester
+    FOREIGN KEY (requester_id) REFERENCES users(user_id)
+    ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT fk_requests_department
+    FOREIGN KEY (department_id) REFERENCES departments(department_id)
+    ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT fk_requests_type
+    FOREIGN KEY (request_type_id) REFERENCES request_types(request_type_id)
+    ON UPDATE CASCADE ON DELETE RESTRICT,
   CONSTRAINT fk_requests_status
-    FOREIGN KEY (status_id) REFERENCES statuses(status_id)
-    ON UPDATE CASCADE
-    ON DELETE RESTRICT,
+    FOREIGN KEY (current_status_id) REFERENCES statuses(status_id)
+    ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT chk_requests_resolution
+    CHECK (resolved_at IS NULL OR resolved_at >= submitted_at),
 
-  INDEX idx_requests_user (user_id),
-  INDEX idx_requests_status (status_id),
-  INDEX idx_requests_submission_date (submission_date)
+  INDEX idx_requests_submitted_at (submitted_at),
+  INDEX idx_requests_status (current_status_id),
+  INDEX idx_requests_department (department_id),
+  INDEX idx_requests_priority (priority)
 ) ENGINE=InnoDB;
 
--- =========================
--- 6) Approvals (Audit Trail)
--- =========================
+CREATE TABLE request_status_history (
+  status_event_id    BIGINT AUTO_INCREMENT PRIMARY KEY,
+  request_id         BIGINT NOT NULL,
+  status_id          INT NOT NULL,
+  changed_by_user_id BIGINT NOT NULL,
+  changed_at         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  comments           TEXT NULL,
+
+  CONSTRAINT fk_history_request
+    FOREIGN KEY (request_id) REFERENCES requests(request_id)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_history_status
+    FOREIGN KEY (status_id) REFERENCES statuses(status_id)
+    ON UPDATE CASCADE ON DELETE RESTRICT,
+  CONSTRAINT fk_history_changed_by
+    FOREIGN KEY (changed_by_user_id) REFERENCES users(user_id)
+    ON UPDATE CASCADE ON DELETE RESTRICT,
+
+  INDEX idx_history_request_date (request_id, changed_at)
+) ENGINE=InnoDB;
+
 CREATE TABLE approvals (
-  approval_id    INT AUTO_INCREMENT PRIMARY KEY,
-  request_id     INT NOT NULL,
-  approved_by    INT NOT NULL, -- user_id of SECRETARIAT or ADMIN
-  decision       ENUM('APPROVED','REJECTED') NOT NULL,
-  decision_date  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  comments       TEXT NULL,
+  approval_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  request_id  BIGINT NOT NULL,
+  decided_by  BIGINT NOT NULL,
+  decision    ENUM('APPROVED','REJECTED') NOT NULL,
+  decision_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  comments    TEXT NULL,
 
   CONSTRAINT fk_approvals_request
     FOREIGN KEY (request_id) REFERENCES requests(request_id)
-    ON UPDATE CASCADE
-    ON DELETE CASCADE,
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_approvals_decided_by
+    FOREIGN KEY (decided_by) REFERENCES users(user_id)
+    ON UPDATE CASCADE ON DELETE RESTRICT,
 
-  CONSTRAINT fk_approvals_approved_by
-    FOREIGN KEY (approved_by) REFERENCES users(user_id)
-    ON UPDATE CASCADE
-    ON DELETE RESTRICT,
-
-  INDEX idx_approvals_request (request_id),
-  INDEX idx_approvals_approved_by (approved_by),
-  INDEX idx_approvals_decision_date (decision_date)
+  INDEX idx_approvals_request_date (request_id, decision_at)
 ) ENGINE=InnoDB;
 
--- =========================
--- 7) Seed Data
--- =========================
-INSERT INTO statuses (status_name)
-VALUES ('PENDING'), ('APPROVED'), ('REJECTED');
+CREATE TABLE etl_runs (
+  run_id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+  source_file    VARCHAR(255) NOT NULL,
+  started_at     DATETIME NOT NULL,
+  completed_at   DATETIME NULL,
+  rows_received  INT NOT NULL DEFAULT 0,
+  rows_accepted  INT NOT NULL DEFAULT 0,
+  rows_rejected  INT NOT NULL DEFAULT 0,
+  run_status     ENUM('RUNNING','SUCCEEDED','FAILED') NOT NULL DEFAULT 'RUNNING',
+  error_message  TEXT NULL,
+  CONSTRAINT chk_etl_row_counts CHECK (
+    rows_received >= 0 AND rows_accepted >= 0 AND rows_rejected >= 0
+  )
+) ENGINE=InnoDB;
 
-INSERT INTO users (full_name, email, role) VALUES
-('John Student', 'student1@uni.example', 'STUDENT'),
-('Maria Secretariat', 'secretariat@uni.example', 'SECRETARIAT'),
-('Alex Admin', 'admin@uni.example', 'ADMIN');
+CREATE TABLE data_quality_issues (
+  issue_id      BIGINT AUTO_INCREMENT PRIMARY KEY,
+  run_id        BIGINT NOT NULL,
+  request_id    BIGINT NULL,
+  rule_code     VARCHAR(50) NOT NULL,
+  severity      ENUM('WARNING','ERROR') NOT NULL,
+  issue_message VARCHAR(500) NOT NULL,
+  detected_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
--- Create a sample request (PENDING)
-INSERT INTO requests (user_id, request_type, description, status_id)
-VALUES (
-  1,
-  'CERTIFICATE',
-  'Requesting enrollment certificate for internship application.',
-  (SELECT status_id FROM statuses WHERE status_name='PENDING')
-);
+  CONSTRAINT fk_dq_run
+    FOREIGN KEY (run_id) REFERENCES etl_runs(run_id)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_dq_request
+    FOREIGN KEY (request_id) REFERENCES requests(request_id)
+    ON UPDATE CASCADE ON DELETE SET NULL,
 
--- Add an approval record (APPROVED) and update request status
-INSERT INTO approvals (request_id, approved_by, decision, comments)
-VALUES (
-  1,
-  2,
-  'APPROVED',
-  'Approved. Certificate will be issued within 24 hours.'
-);
+  INDEX idx_dq_run_severity (run_id, severity),
+  INDEX idx_dq_rule (rule_code)
+) ENGINE=InnoDB;
 
-UPDATE requests
-SET status_id = (SELECT status_id FROM statuses WHERE status_name='APPROVED')
-WHERE request_id = 1;
+INSERT INTO departments (department_code, department_name) VALUES
+  ('PEOPLE_OPS', 'People Operations'),
+  ('IT_SUPPORT', 'IT Support'),
+  ('FINANCE_OPS', 'Finance Operations'),
+  ('FACILITIES', 'Facilities');
 
--- =========================
--- 8) Useful Queries (Demo)
--- =========================
+INSERT INTO request_types (request_type_code, request_type_name, default_sla_hours) VALUES
+  ('EMPLOYMENT_LETTER', 'Employment letter', 72),
+  ('SYSTEM_ACCESS', 'System access', 24),
+  ('EXPENSE_QUERY', 'Expense query', 48),
+  ('WORKPLACE_SUPPORT', 'Workplace support', 120),
+  ('POLICY_CLARIFICATION', 'Policy clarification', 72);
 
--- 8.1 View all requests with user + current status
-SELECT
-  r.request_id,
-  u.full_name AS student,
-  u.email,
-  r.request_type,
-  r.submission_date,
-  s.status_name AS current_status
-FROM requests r
-JOIN users u ON u.user_id = r.user_id
-JOIN statuses s ON s.status_id = r.status_id
-ORDER BY r.submission_date DESC;
+INSERT INTO statuses (status_code, status_name, is_terminal) VALUES
+  ('SUBMITTED', 'Submitted', FALSE),
+  ('IN_PROGRESS', 'In Progress', FALSE),
+  ('COMPLETED', 'Completed', TRUE),
+  ('REJECTED', 'Rejected', TRUE);
 
--- 8.2 Approval history for a specific request
-SELECT
-  a.approval_id,
-  a.request_id,
-  a.decision,
-  a.decision_date,
-  approver.full_name AS approved_by,
-  a.comments
-FROM approvals a
-JOIN users approver ON approver.user_id = a.approved_by
-WHERE a.request_id = 1
-ORDER BY a.decision_date ASC;
-
--- 8.3 KPIs: average time (hours) from submission to latest decision
--- Note: Uses MAX(decision_date) per request (latest decision).
-SELECT
-  AVG(TIMESTAMPDIFF(HOUR, r.submission_date, last_dec.last_decision_date)) AS avg_hours_to_decision
-FROM requests r
-JOIN (
-  SELECT request_id, MAX(decision_date) AS last_decision_date
-  FROM approvals
-  GROUP BY request_id
-) last_dec ON last_dec.request_id = r.request_id;
-
--- 8.4 Count of requests by status
-SELECT s.status_name, COUNT(*) AS total
-FROM requests r
-JOIN statuses s ON s.status_id = r.status_id
-GROUP BY s.status_name
-ORDER BY total DESC;
+INSERT INTO users (external_user_ref, full_name, email, role) VALUES
+  ('REQ-0001', 'Sample Requester', 'requester@example.test', 'REQUESTER'),
+  ('OPS-0001', 'Sample Processor', 'processor@example.test', 'PROCESSOR'),
+  ('SUP-0001', 'Sample Supervisor', 'supervisor@example.test', 'SUPERVISOR');

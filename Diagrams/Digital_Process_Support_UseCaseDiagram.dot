@@ -1,0 +1,68 @@
+digraph use_cases {
+  graph [
+    rankdir=LR,
+    bgcolor="white",
+    pad=0.35,
+    nodesep=0.45,
+    ranksep=1.05,
+    splines=polyline,
+    fontname="DejaVu Sans"
+  ];
+  node [fontname="DejaVu Sans", fontsize=12];
+  edge [color="#557F99", penwidth=1.6, arrowsize=0.7];
+
+  subgraph cluster_actors {
+    label="ACTORS";
+    color="#C7D3DB";
+    fontcolor="#5E6770";
+    fontsize=11;
+    style="rounded,dashed";
+    margin=22;
+
+    requester [label="Requester", shape=box, style="rounded,filled", fillcolor="#EAF3F8", color="#2E6F95", penwidth=1.8];
+    owner [label="Process Owner", shape=box, style="rounded,filled", fillcolor="#EAF3F8", color="#2E6F95", penwidth=1.8];
+    analyst [label="Data / BI Analyst", shape=box, style="rounded,filled", fillcolor="#E8F2E3", color="#477D3A", penwidth=1.8];
+    admin [label="System Administrator", shape=box, style="rounded,filled", fillcolor="#F3F5F7", color="#5E6770", penwidth=1.8];
+  }
+
+  subgraph cluster_system {
+    label="DIGITAL PROCESS SUPPORT SYSTEM";
+    color="#17324D";
+    fontcolor="#17324D";
+    fontsize=14;
+    penwidth=2.0;
+    style="rounded";
+    margin=28;
+
+    submit [label="Submit and classify request", shape=ellipse, style="filled", fillcolor="#F7FAFC", color="#2E6F95", penwidth=1.6];
+    view [label="View request status", shape=ellipse, style="filled", fillcolor="#F7FAFC", color="#2E6F95", penwidth=1.6];
+    review [label="Review and update request", shape=ellipse, style="filled", fillcolor="#F7FAFC", color="#2E6F95", penwidth=1.6];
+    decide [label="Approve or reject request", shape=ellipse, style="filled", fillcolor="#FFF5EB", color="#C76618", penwidth=1.6];
+    monitor [label="Monitor backlog and SLA", shape=ellipse, style="filled", fillcolor="#F7FAFC", color="#2E6F95", penwidth=1.6];
+    dq [label="Run data-quality controls", shape=ellipse, style="filled", fillcolor="#F2F8EF", color="#477D3A", penwidth=1.6];
+    kpi [label="Review KPI reporting", shape=ellipse, style="filled", fillcolor="#F2F8EF", color="#477D3A", penwidth=1.6];
+    refs [label="Maintain reference data", shape=ellipse, style="filled", fillcolor="#F7FAFC", color="#5E6770", penwidth=1.6];
+    audit [label="Review audit and load logs", shape=ellipse, style="filled", fillcolor="#F7FAFC", color="#5E6770", penwidth=1.6];
+
+    { rank=same; submit; review; dq; refs; }
+    { rank=same; view; decide; monitor; kpi; audit; }
+  }
+
+  requester -> submit [dir=none];
+  requester -> view [dir=none];
+  owner -> review [dir=none];
+  owner -> decide [dir=none];
+  owner -> monitor [dir=none];
+  analyst -> dq [dir=none];
+  analyst -> kpi [dir=none];
+  admin -> refs [dir=none];
+  admin -> audit [dir=none];
+
+  submit -> review [style=invis, weight=3];
+  review -> dq [style=invis, weight=3];
+  dq -> refs [style=invis, weight=3];
+  view -> decide [style=invis, weight=3];
+  decide -> monitor [style=invis, weight=3];
+  monitor -> kpi [style=invis, weight=3];
+  kpi -> audit [style=invis, weight=3];
+}

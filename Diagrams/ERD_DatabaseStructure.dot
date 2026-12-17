@@ -1,0 +1,71 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.8", fontname="Arial"];
+  node [shape=plain, fontname="Arial"];
+  edge [color="#557F97", penwidth=1.4, arrowsize=0.7];
+
+  users [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#233B50">
+      <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK user_id<BR ALIGN="LEFT"/>UQ external_user_ref<BR ALIGN="LEFT"/>full_name<BR ALIGN="LEFT"/>email<BR ALIGN="LEFT"/>role</TD></TR>
+    </TABLE>>];
+
+  departments [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#233B50">
+      <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>departments</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK department_id<BR ALIGN="LEFT"/>UQ department_code<BR ALIGN="LEFT"/>department_name<BR ALIGN="LEFT"/>active_flag</TD></TR>
+    </TABLE>>];
+
+  request_types [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#233B50">
+      <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>request_types</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK request_type_id<BR ALIGN="LEFT"/>UQ request_type_code<BR ALIGN="LEFT"/>request_type_name<BR ALIGN="LEFT"/>default_sla_hours</TD></TR>
+    </TABLE>>];
+
+  statuses [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#233B50">
+      <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>statuses</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK status_id<BR ALIGN="LEFT"/>UQ status_code<BR ALIGN="LEFT"/>status_name<BR ALIGN="LEFT"/>is_terminal</TD></TR>
+    </TABLE>>];
+
+  requests [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#336B87">
+      <TR><TD BGCOLOR="#336B87"><FONT COLOR="white"><B>requests</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK request_id<BR ALIGN="LEFT"/>FK requester_id<BR ALIGN="LEFT"/>FK department_id<BR ALIGN="LEFT"/>FK request_type_id<BR ALIGN="LEFT"/>priority<BR ALIGN="LEFT"/>submitted_at<BR ALIGN="LEFT"/>resolved_at<BR ALIGN="LEFT"/>FK current_status_id</TD></TR>
+    </TABLE>>];
+
+  history [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#557F97">
+      <TR><TD BGCOLOR="#557F97"><FONT COLOR="white"><B>request_status_history</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK status_event_id<BR ALIGN="LEFT"/>FK request_id<BR ALIGN="LEFT"/>FK status_id<BR ALIGN="LEFT"/>FK changed_by_user_id<BR ALIGN="LEFT"/>changed_at</TD></TR>
+    </TABLE>>];
+
+  approvals [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#557F97">
+      <TR><TD BGCOLOR="#557F97"><FONT COLOR="white"><B>approvals</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK approval_id<BR ALIGN="LEFT"/>FK request_id<BR ALIGN="LEFT"/>FK decided_by<BR ALIGN="LEFT"/>decision<BR ALIGN="LEFT"/>decision_at</TD></TR>
+    </TABLE>>];
+
+  etl_runs [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5C5855">
+      <TR><TD BGCOLOR="#5C5855"><FONT COLOR="white"><B>etl_runs</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK run_id<BR ALIGN="LEFT"/>source_file<BR ALIGN="LEFT"/>rows_received<BR ALIGN="LEFT"/>rows_accepted<BR ALIGN="LEFT"/>rows_rejected<BR ALIGN="LEFT"/>run_status</TD></TR>
+    </TABLE>>];
+
+  dq_issues [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5C5855">
+      <TR><TD BGCOLOR="#5C5855"><FONT COLOR="white"><B>data_quality_issues</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK issue_id<BR ALIGN="LEFT"/>FK run_id<BR ALIGN="LEFT"/>FK request_id<BR ALIGN="LEFT"/>rule_code<BR ALIGN="LEFT"/>severity<BR ALIGN="LEFT"/>detected_at</TD></TR>
+    </TABLE>>];
+
+  users -> requests [label=" requester", fontname="Arial", fontsize=9];
+  departments -> requests [label=" department", fontname="Arial", fontsize=9];
+  request_types -> requests [label=" type", fontname="Arial", fontsize=9];
+  statuses -> requests [label=" current status", fontname="Arial", fontsize=9];
+  requests -> history;
+  statuses -> history;
+  users -> history;
+  requests -> approvals;
+  users -> approvals;
+  etl_runs -> dq_issues;
+  requests -> dq_issues [style=dashed];
+}

@@ -1,0 +1,292 @@
+{
+  "dataset": "synthetic portfolio data",
+  "total_rows": 120,
+  "valid_rows": 120,
+  "error_count": 0,
+  "warning_count": 40,
+  "rule_counts": {
+    "OPS_SLA_BREACH": 40
+  },
+  "issues": [
+    {
+      "row_number": 8,
+      "request_id": "REQ-0076",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 9,
+      "request_id": "REQ-0093",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 10,
+      "request_id": "REQ-0048",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 11,
+      "request_id": "REQ-0025",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 14,
+      "request_id": "REQ-0014",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 16,
+      "request_id": "REQ-0080",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 21,
+      "request_id": "REQ-0099",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 24,
+      "request_id": "REQ-0057",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 25,
+      "request_id": "REQ-0052",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 34,
+      "request_id": "REQ-0084",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 35,
+      "request_id": "REQ-0012",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 38,
+      "request_id": "REQ-0027",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 41,
+      "request_id": "REQ-0078",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 44,
+      "request_id": "REQ-0035",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 49,
+      "request_id": "REQ-0028",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 50,
+      "request_id": "REQ-0011",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 54,
+      "request_id": "REQ-0029",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 56,
+      "request_id": "REQ-0049",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 58,
+      "request_id": "REQ-0062",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 59,
+      "request_id": "REQ-0108",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 61,
+      "request_id": "REQ-0003",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 64,
+      "request_id": "REQ-0117",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 69,
+      "request_id": "REQ-0054",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 71,
+      "request_id": "REQ-0013",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 72,
+      "request_id": "REQ-0086",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 73,
+      "request_id": "REQ-0102",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 79,
+      "request_id": "REQ-0103",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 82,
+      "request_id": "REQ-0031",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 84,
+      "request_id": "REQ-0107",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 87,
+      "request_id": "REQ-0051",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 100,
+      "request_id": "REQ-0073",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 101,
+      "request_id": "REQ-0020",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 107,
+      "request_id": "REQ-0090",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 109,
+      "request_id": "REQ-0045",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 111,
+      "request_id": "REQ-0037",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 112,
+      "request_id": "REQ-0001",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 115,
+      "request_id": "REQ-0018",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 116,
+      "request_id": "REQ-0089",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 118,
+      "request_id": "REQ-0113",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    },
+    {
+      "row_number": 121,
+      "request_id": "REQ-0040",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Request exceeded its SLA threshold."
+    }
+  ]
+}
