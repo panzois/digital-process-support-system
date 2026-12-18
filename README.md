@@ -158,14 +158,6 @@ tests/          Automated validation tests
 - [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)
 - [`Report/Digital_Process_Support_Project_Report.pdf`](Report/Digital_Process_Support_Project_Report.pdf)
 
-## Interview-ready summary
-
-> I redesigned a fragmented email-and-Excel workflow used to manage data-quality incidents in scheduled retail partner deliveries. I translated the business process into requirements and use cases, modelled the relational database and audit trail, generated a synthetic case dataset, implemented Python quality controls and unit tests, and prepared SQL KPIs for backlog, resolution time, and SLA monitoring. The business scenario is fictional and the repository contains no employer or client information.
-
-Suggested CV bullet:
-
-> Designed a process-support and data-quality case-management system for a fictional retail intelligence provider, including requirements, workflow modelling, relational database design, synthetic data, Python validation, SQL KPIs, and automated testing.
-
 ## Author
 
 **Panagiotis Zois**<br>
