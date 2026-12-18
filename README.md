@@ -1,113 +1,139 @@
 # Digital Process Support System
 
-Data operations and workflow-monitoring case study built with synthetic data. The project demonstrates how operational requests can be captured, validated, stored, audited, and prepared for business intelligence reporting.
+**Data Quality Case Management for a Fictional Retail Market Intelligence Provider**
 
-> Portfolio project only. It is not connected to an employer, production system, or proprietary dataset.
+A portfolio case study showing how a fragmented email-and-spreadsheet process for retail data-quality incidents can be redesigned as a governed, measurable workflow. The solution connects business requirements, process modelling, relational data design, synthetic data, Python validation, SQL monitoring, and automated tests.
+
+> **Confidentiality statement:** This is an independently created synthetic portfolio case study. It does not reproduce or disclose any employer or client data, system, code, workflow, terminology, thresholds, or confidential information.
 
 ## Project status
 
 | Area | Status |
 |---|---|
 | Business and functional requirements | Complete |
-| Process and use-case modelling | Complete |
-| Relational database design | Complete |
-| Synthetic analytical dataset | Complete |
+| Process, use-case, and data modelling | Complete |
+| Relational database design and data dictionary | Complete |
+| 120-row synthetic case dataset | Complete |
 | Automated data-quality validation | Complete |
 | SQL KPI queries | Complete |
+| Continuous integration | Complete |
 | Power BI dashboard | Planned extension |
 | Production application and deployment | Out of scope |
 
-The repository contains a working data layer and validation workflow. It does **not** claim to be a deployed enterprise application.
+The repository contains an implemented data and validation layer plus a fully documented target workflow. It does **not** claim to be a deployed enterprise platform.
 
-## Business problem
+## Business context
 
-Internal service requests are often handled through email and manual files. This creates inconsistent classifications, limited status visibility, weak auditability, and difficulty measuring processing performance.
+A fictional retail market intelligence provider receives scheduled sales files from retail data partners. When a delivery contains missing stores, duplicate records, unknown product codes, schema changes, or unusual sales movements, the incident must be investigated before the data can be treated as reporting-ready.
 
-The proposed system provides a structured workflow for:
+In the current-state process, issues are tracked through email threads and manually maintained spreadsheets. This creates:
 
-- submitting and classifying requests;
-- assigning departments and priorities;
-- recording status history and approval decisions;
-- identifying invalid or incomplete records;
-- monitoring volume, backlog, processing time, and SLA performance.
+- inconsistent case categories and priorities;
+- unclear ownership and limited status visibility;
+- weak evidence of partner follow-up and resubmission;
+- incomplete audit history;
+- unreliable backlog, ageing, and SLA reporting.
 
-## Data workflow
+The proposed system centralizes each incident as a data-quality case with a partner, reporting week, source file, issue type, owner team, priority, lifecycle status, SLA, status history, and closure decision.
+
+### Concrete workflow example
+
+A weekly sales file from the synthetic partner **Atlas Retail** is received. Validation detects missing store data and an unusual sales movement. A high-priority case is registered against the affected reporting week and source file. Data Quality Operations investigates the anomaly, Partner Support coordinates a corrected file where required, the delivery is revalidated, and the case is resolved or rejected with a complete audit trail.
 
 ```mermaid
-flowchart LR
-    A[Synthetic request data] --> B[Python validation]
-    B --> C[SQL operational model]
-    C --> D[Quality and audit records]
-    D --> E[BI-ready reporting layer]
+flowchart TD
+    A[Scheduled partner delivery] --> B[Validation detects an issue]
+    B --> C[Register and classify case]
+    C --> D[Assign owner, priority, and SLA]
+    D --> E[Investigate and coordinate correction]
+    E --> F[Receive correction or resubmission]
+    F --> G[Revalidate source data]
+    G --> H{Issue resolved?}
+    H -->|Yes| I[Close case and update KPIs]
+    H -->|No| J[Escalate, continue, or reject]
 ```
+
+## Scope boundary
+
+This project is a **process-support and case-management design**. It is not a full retail ingestion platform or a market-measurement product.
+
+In scope:
+
+- case intake, classification, routing, and lifecycle management;
+- synthetic retail partner, reporting-week, and source-file context;
+- status history, closure decisions, and SLA monitoring;
+- relational schema, data dictionary, analytical extract, and SQL KPIs;
+- reproducible data validation, tests, and CI.
+
+Out of scope:
+
+- actual file transfer and production ingestion pipelines;
+- market-share, pricing, or consumer-insight calculations;
+- live retailer or employer data;
+- production authentication, notifications, APIs, and deployment;
+- a completed Power BI artifact.
 
 ## Implemented components
 
-### Data model
+### Relational data model
 
 The MySQL/MariaDB-compatible schema includes:
 
-- users, departments, request types, and statuses;
-- operational requests and status history;
-- approval decisions;
-- ETL run logging;
-- data-quality issue logging.
+- users, operational teams, data partners, case types, and statuses;
+- data-quality cases and status history;
+- closure decisions;
+- validation-run metadata and detected data-quality issues.
 
-The schema is available in [`Database/digital_process_support_schema.sql`](Database/digital_process_support_schema.sql). KPI and operational monitoring queries are in [`Database/analytics_queries.sql`](Database/analytics_queries.sql).
+The schema is available in [`Database/digital_process_support_schema.sql`](Database/digital_process_support_schema.sql). Operational monitoring queries are in [`Database/analytics_queries.sql`](Database/analytics_queries.sql), and the aligned field definitions are in [`Database/Data_Dictionary.xlsx`](Database/Data_Dictionary.xlsx).
 
-### Synthetic dataset
+### Synthetic analytical dataset
 
-[`data/sample_requests.csv`](data/sample_requests.csv) contains 120 deterministic synthetic requests with:
+[`data/sample_cases.csv`](data/sample_cases.csv) contains 120 deterministic synthetic cases with:
 
-- department and request type;
+- fictional data partner, reporting week, and source filename;
+- owner team and governed issue type;
 - priority and lifecycle status;
-- submission and decision timestamps;
-- processing hours;
-- SLA thresholds suitable for operational reporting.
+- opened and closed timestamps;
+- resolution hours and SLA threshold.
 
-No real personal, university, customer, retailer, or employer data is used.
+The partner names, analyst references, filenames, dates, and performance results are generated solely for this portfolio project.
 
 ### Data-quality validation
 
 The validator checks:
 
-- unique request identifiers;
-- required fields and allowed values;
-- valid lifecycle status and priority values;
-- valid department and request-type combinations;
-- SLA values aligned with the governed request-type reference;
-- decision dates for terminal requests;
-- chronological consistency;
-- processing-hour consistency;
+- unique case identifiers and required columns;
+- allowed priority, status, partner, and team values;
+- valid team and issue-type combinations;
+- SLA values aligned with the governed issue-type reference;
+- ISO reporting weeks and synthetic filename consistency;
+- closure dates for terminal cases;
+- chronological and resolution-hour consistency;
 - SLA breaches as operational warnings.
 
-Run the validation:
+Generate, validate, and test the project:
 
 ```bash
-python3 src/validate_dataset.py data/sample_requests.csv --json-output reports/data_quality_summary.json
-```
-
-Run the automated tests:
-
-```bash
+python3 src/generate_sample_data.py
+python3 src/validate_dataset.py data/sample_cases.csv \
+  --json-output reports/data_quality_summary.json
 python3 -m unittest discover -s tests -v
 ```
 
-GitHub Actions runs both checks on every push and pull request.
+GitHub Actions runs the tests and validator on every push and pull request.
 
 ## Reporting scope
 
-The dataset and SQL queries support the following KPIs:
+The dataset and SQL queries support:
 
-- total request volume;
-- current backlog;
-- average processing time;
+- total case volume and current backlog;
+- cases by partner, issue type, team, priority, and status;
+- average resolution time;
 - SLA compliance rate;
-- requests by department, priority, and status;
-- monthly throughput;
-- data-quality exception count.
+- monthly opened and resolved throughput;
+- overdue cases and validation exceptions.
 
-A Power BI dashboard is a planned extension. No dashboard is presented as complete until the actual report, measures, and screenshots are committed.
+A Power BI dashboard remains a planned extension. It will only be marked complete when a reproducible report source, documented measures, screenshots, and reconciliation evidence are committed.
 
 ## Repository structure
 
@@ -116,9 +142,9 @@ Database/       SQL schema, analytical queries, and data dictionary
 Diagrams/       Editable process, use-case, and ERD sources plus PNG exports
 Requirements/   Business requirements, functional requirements, and use cases
 Report/         Current project report in DOCX and PDF
-data/           Synthetic sample data
+data/           Deterministic synthetic case data
 docs/           Requirements-to-implementation traceability
-reports/        Generated data-quality summary
+reports/        Generated validation summary
 src/            Data generation and validation scripts
 tests/          Automated validation tests
 .github/        Continuous-integration workflow
@@ -132,15 +158,19 @@ tests/          Automated validation tests
 - [`docs/TRACEABILITY.md`](docs/TRACEABILITY.md)
 - [`Report/Digital_Process_Support_Project_Report.pdf`](Report/Digital_Process_Support_Project_Report.pdf)
 
-## Scope and limitations
+## Interview-ready summary
 
-This is a portfolio case study focused on systems analysis, data operations, SQL, data quality, and reporting readiness. Authentication, notifications, a production backend, and live deployment are intentionally outside the current scope.
+> I redesigned a fragmented email-and-Excel workflow used to manage data-quality incidents in scheduled retail partner deliveries. I translated the business process into requirements and use cases, modelled the relational database and audit trail, generated a synthetic case dataset, implemented Python quality controls and unit tests, and prepared SQL KPIs for backlog, resolution time, and SLA monitoring. The business scenario is fictional and the repository contains no employer or client information.
+
+Suggested CV bullet:
+
+> Designed a process-support and data-quality case-management system for a fictional retail intelligence provider, including requirements, workflow modelling, relational database design, synthetic data, Python validation, SQL KPIs, and automated testing.
 
 ## Author
 
 **Panagiotis Zois**<br>
 Senior Data Management Analyst, MSc ICT<br>
-Focus: Data Operations, Data Quality, BI, SQL, and process automation
+Focus: Data Operations, Data Quality, BI, SQL, and Process Automation
 
 [LinkedIn](https://www.linkedin.com/in/panagiotiszois)
 

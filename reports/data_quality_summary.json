@@ -1,292 +1,264 @@
 {
-  "dataset": "synthetic portfolio data",
+  "dataset": "synthetic retail data-quality case portfolio data",
   "total_rows": 120,
   "valid_rows": 120,
   "error_count": 0,
-  "warning_count": 40,
+  "warning_count": 36,
   "rule_counts": {
-    "OPS_SLA_BREACH": 40
+    "OPS_SLA_BREACH": 36
   },
   "issues": [
     {
-      "row_number": 8,
-      "request_id": "REQ-0076",
+      "row_number": 4,
+      "case_id": "DQC-0116",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 9,
-      "request_id": "REQ-0093",
+      "row_number": 6,
+      "case_id": "DQC-0119",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 10,
-      "request_id": "REQ-0048",
+      "row_number": 7,
+      "case_id": "DQC-0003",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 11,
-      "request_id": "REQ-0025",
+      "case_id": "DQC-0013",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 14,
-      "request_id": "REQ-0014",
+      "row_number": 20,
+      "case_id": "DQC-0029",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
-    },
-    {
-      "row_number": 16,
-      "request_id": "REQ-0080",
-      "rule_code": "OPS_SLA_BREACH",
-      "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
-    },
-    {
-      "row_number": 21,
-      "request_id": "REQ-0099",
-      "rule_code": "OPS_SLA_BREACH",
-      "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 24,
-      "request_id": "REQ-0057",
+      "case_id": "DQC-0088",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 25,
-      "request_id": "REQ-0052",
+      "row_number": 27,
+      "case_id": "DQC-0065",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
+    },
+    {
+      "row_number": 29,
+      "case_id": "DQC-0028",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Case exceeded its SLA threshold."
+    },
+    {
+      "row_number": 32,
+      "case_id": "DQC-0058",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Case exceeded its SLA threshold."
+    },
+    {
+      "row_number": 33,
+      "case_id": "DQC-0027",
+      "rule_code": "OPS_SLA_BREACH",
+      "severity": "WARNING",
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 34,
-      "request_id": "REQ-0084",
+      "case_id": "DQC-0012",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 35,
-      "request_id": "REQ-0012",
+      "row_number": 36,
+      "case_id": "DQC-0109",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 38,
-      "request_id": "REQ-0027",
+      "case_id": "DQC-0079",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 41,
-      "request_id": "REQ-0078",
+      "row_number": 39,
+      "case_id": "DQC-0032",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 44,
-      "request_id": "REQ-0035",
+      "row_number": 40,
+      "case_id": "DQC-0106",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 49,
-      "request_id": "REQ-0028",
+      "row_number": 53,
+      "case_id": "DQC-0113",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
-    },
-    {
-      "row_number": 50,
-      "request_id": "REQ-0011",
-      "rule_code": "OPS_SLA_BREACH",
-      "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 54,
-      "request_id": "REQ-0029",
+      "case_id": "DQC-0042",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 56,
-      "request_id": "REQ-0049",
+      "row_number": 57,
+      "case_id": "DQC-0056",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 58,
-      "request_id": "REQ-0062",
+      "case_id": "DQC-0031",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 59,
-      "request_id": "REQ-0108",
+      "case_id": "DQC-0015",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
-    },
-    {
-      "row_number": 61,
-      "request_id": "REQ-0003",
-      "rule_code": "OPS_SLA_BREACH",
-      "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 64,
-      "request_id": "REQ-0117",
+      "case_id": "DQC-0045",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 69,
-      "request_id": "REQ-0054",
+      "row_number": 65,
+      "case_id": "DQC-0063",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 71,
-      "request_id": "REQ-0013",
+      "row_number": 74,
+      "case_id": "DQC-0108",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 72,
-      "request_id": "REQ-0086",
+      "row_number": 77,
+      "case_id": "DQC-0024",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 73,
-      "request_id": "REQ-0102",
+      "row_number": 80,
+      "case_id": "DQC-0111",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 79,
-      "request_id": "REQ-0103",
+      "row_number": 81,
+      "case_id": "DQC-0034",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 82,
-      "request_id": "REQ-0031",
+      "row_number": 86,
+      "case_id": "DQC-0117",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 84,
-      "request_id": "REQ-0107",
+      "row_number": 95,
+      "case_id": "DQC-0086",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 87,
-      "request_id": "REQ-0051",
+      "row_number": 96,
+      "case_id": "DQC-0044",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
-    },
-    {
-      "row_number": 100,
-      "request_id": "REQ-0073",
-      "rule_code": "OPS_SLA_BREACH",
-      "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 101,
-      "request_id": "REQ-0020",
+      "case_id": "DQC-0076",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 107,
-      "request_id": "REQ-0090",
+      "case_id": "DQC-0055",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 109,
-      "request_id": "REQ-0045",
+      "case_id": "DQC-0048",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 111,
-      "request_id": "REQ-0037",
+      "case_id": "DQC-0118",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 112,
-      "request_id": "REQ-0001",
+      "row_number": 113,
+      "case_id": "DQC-0075",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
       "row_number": 115,
-      "request_id": "REQ-0018",
+      "case_id": "DQC-0053",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     },
     {
-      "row_number": 116,
-      "request_id": "REQ-0089",
+      "row_number": 120,
+      "case_id": "DQC-0036",
       "rule_code": "OPS_SLA_BREACH",
       "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
-    },
-    {
-      "row_number": 118,
-      "request_id": "REQ-0113",
-      "rule_code": "OPS_SLA_BREACH",
-      "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
-    },
-    {
-      "row_number": 121,
-      "request_id": "REQ-0040",
-      "rule_code": "OPS_SLA_BREACH",
-      "severity": "WARNING",
-      "message": "Request exceeded its SLA threshold."
+      "message": "Case exceeded its SLA threshold."
     }
   ]
 }

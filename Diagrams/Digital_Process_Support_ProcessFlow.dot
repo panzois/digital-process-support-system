@@ -1,24 +1,54 @@
 digraph ProcessFlow {
-  graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.45", fontname="Arial"];
-  node [shape=box, style="rounded,filled", fillcolor="#F7FAFC", color="#336B87", fontname="Arial", fontsize=11, margin="0.16,0.10"];
+  graph [
+    rankdir=TB,
+    bgcolor="white",
+    pad="0.35",
+    nodesep="0.35",
+    ranksep="0.42",
+    fontname="Arial",
+    label="DATA QUALITY CASE MANAGEMENT — TARGET WORKFLOW",
+    labelloc="t",
+    fontsize=15,
+    fontcolor="#17324D"
+  ];
+  node [
+    shape=box,
+    style="rounded,filled",
+    fillcolor="#F7FAFC",
+    color="#336B87",
+    fontname="Arial",
+    fontsize=10.5,
+    margin="0.16,0.10"
+  ];
   edge [color="#557F97", penwidth=1.5, arrowsize=0.75, fontname="Arial", fontsize=9];
 
-  start [shape=circle, label="Start", fillcolor="#E2F0D9", color="#548235"];
-  submit [label="Submit request"];
-  validate [label="Validate required fields\nand reference values"];
-  route [label="Classify and route\nto department"];
-  review [label="Review and process request"];
-  decision [shape=diamond, label="Decision?", fillcolor="#FFF2CC", color="#BF9000"];
-  complete [label="Set status to Completed", fillcolor="#E2F0D9", color="#548235"];
-  reject [label="Set status to Rejected", fillcolor="#FCE4D6", color="#C65911"];
-  log [label="Record status history,\nprocessing time, and audit data"];
-  monitor [label="Run data-quality checks\nand update KPI layer", fillcolor="#DDEBF7", color="#336B87"];
+  delivery [shape=ellipse, label="Scheduled partner\ndata delivery", fillcolor="#EAF3F8", color="#2E6F95", penwidth=1.7];
+  detect [label="Validation detects a\ndata-quality issue"];
+  register [label="Register case\npartner · week · source file"];
+  valid [shape=diamond, label="Valid case?", fillcolor="#FFF2CC", color="#BF9000"];
+  reject [label="Reject duplicate or\ninvalid case", fillcolor="#FCE4D6", color="#C65911"];
+  assign [label="Classify issue and assign\nowner · priority · SLA"];
+  investigate [label="Investigate root cause\nand record evidence"];
+  coordinate [label="Coordinate correction\nor resubmission", fillcolor="#EAF3F8", color="#2E6F95"];
+  revalidate [label="Revalidate the corrected\nsource data", fillcolor="#E8F2E3", color="#477D3A"];
+  resolved [shape=diamond, label="Issue resolved?", fillcolor="#FFF2CC", color="#BF9000"];
+  escalate [label="Escalate and continue\ninvestigation", fillcolor="#FFF0E5", color="#C76618"];
+  close [label="Approve closure and set\nstatus to Resolved", fillcolor="#E2F0D9", color="#548235"];
+  audit [label="Record status history,\nresolution time, and decision"];
+  report [label="Update backlog, SLA,\nand quality KPIs", fillcolor="#DDEBF7", color="#336B87"];
   end [shape=doublecircle, label="End", fillcolor="#F2F2F2", color="#666666"];
 
-  start -> submit -> validate -> route -> review -> decision;
-  decision -> complete [label="Approved"];
-  decision -> reject [label="Rejected"];
-  complete -> log;
-  reject -> log;
-  log -> monitor -> end;
+  delivery -> detect -> register -> valid;
+  valid -> reject [label="No", color="#C65911"];
+  valid -> assign [label="Yes", color="#548235"];
+  assign -> investigate -> coordinate -> revalidate -> resolved;
+  resolved -> close [label="Yes", color="#548235"];
+  resolved -> escalate [label="No", color="#C76618"];
+  escalate -> investigate [label="follow-up", constraint=false];
+  reject -> audit;
+  close -> audit;
+  audit -> report -> end;
+
+  { rank=same; reject; assign; }
+  { rank=same; close; escalate; }
 }

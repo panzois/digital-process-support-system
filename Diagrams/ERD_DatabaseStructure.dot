@@ -1,71 +1,94 @@
 digraph ERD {
-  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.55", ranksep="0.8", fontname="Arial"];
+  graph [
+    rankdir=LR,
+    bgcolor="white",
+    pad="0.28",
+    nodesep="0.48",
+    ranksep="0.72",
+    fontname="Arial",
+    label="DIGITAL PROCESS SUPPORT SYSTEM — OPERATIONAL DATA MODEL",
+    labelloc="t",
+    fontsize=15,
+    fontcolor="#17324D"
+  ];
   node [shape=plain, fontname="Arial"];
-  edge [color="#557F97", penwidth=1.4, arrowsize=0.7];
+  edge [color="#557F97", penwidth=1.35, arrowsize=0.65, fontsize=8.5, fontname="Arial"];
 
   users [label=<
-    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#233B50">
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#233B50">
       <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
       <TR><TD ALIGN="LEFT">PK user_id<BR ALIGN="LEFT"/>UQ external_user_ref<BR ALIGN="LEFT"/>full_name<BR ALIGN="LEFT"/>email<BR ALIGN="LEFT"/>role</TD></TR>
     </TABLE>>];
 
-  departments [label=<
-    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#233B50">
-      <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>departments</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT">PK department_id<BR ALIGN="LEFT"/>UQ department_code<BR ALIGN="LEFT"/>department_name<BR ALIGN="LEFT"/>active_flag</TD></TR>
+  partners [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#233B50">
+      <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>data_partners</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK data_partner_id<BR ALIGN="LEFT"/>UQ partner_code<BR ALIGN="LEFT"/>partner_name<BR ALIGN="LEFT"/>delivery_frequency</TD></TR>
     </TABLE>>];
 
-  request_types [label=<
-    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#233B50">
-      <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>request_types</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT">PK request_type_id<BR ALIGN="LEFT"/>UQ request_type_code<BR ALIGN="LEFT"/>request_type_name<BR ALIGN="LEFT"/>default_sla_hours</TD></TR>
+  teams [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#233B50">
+      <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>operational_teams</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK team_id<BR ALIGN="LEFT"/>UQ team_code<BR ALIGN="LEFT"/>team_name<BR ALIGN="LEFT"/>active_flag</TD></TR>
+    </TABLE>>];
+
+  types [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#233B50">
+      <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>case_types</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK case_type_id<BR ALIGN="LEFT"/>UQ case_type_code<BR ALIGN="LEFT"/>case_type_name<BR ALIGN="LEFT"/>default_sla_hours</TD></TR>
     </TABLE>>];
 
   statuses [label=<
-    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#233B50">
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#233B50">
       <TR><TD BGCOLOR="#233B50"><FONT COLOR="white"><B>statuses</B></FONT></TD></TR>
       <TR><TD ALIGN="LEFT">PK status_id<BR ALIGN="LEFT"/>UQ status_code<BR ALIGN="LEFT"/>status_name<BR ALIGN="LEFT"/>is_terminal</TD></TR>
     </TABLE>>];
 
-  requests [label=<
-    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#336B87">
-      <TR><TD BGCOLOR="#336B87"><FONT COLOR="white"><B>requests</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT">PK request_id<BR ALIGN="LEFT"/>FK requester_id<BR ALIGN="LEFT"/>FK department_id<BR ALIGN="LEFT"/>FK request_type_id<BR ALIGN="LEFT"/>priority<BR ALIGN="LEFT"/>submitted_at<BR ALIGN="LEFT"/>resolved_at<BR ALIGN="LEFT"/>FK current_status_id</TD></TR>
+  cases [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#336B87">
+      <TR><TD BGCOLOR="#336B87"><FONT COLOR="white"><B>cases</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK case_id<BR ALIGN="LEFT"/>FK opened_by_user_id<BR ALIGN="LEFT"/>FK data_partner_id<BR ALIGN="LEFT"/>FK owner_team_id<BR ALIGN="LEFT"/>FK case_type_id<BR ALIGN="LEFT"/>reporting_week<BR ALIGN="LEFT"/>source_file_name<BR ALIGN="LEFT"/>priority<BR ALIGN="LEFT"/>opened_at / closed_at<BR ALIGN="LEFT"/>FK current_status_id</TD></TR>
     </TABLE>>];
 
   history [label=<
-    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#557F97">
-      <TR><TD BGCOLOR="#557F97"><FONT COLOR="white"><B>request_status_history</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT">PK status_event_id<BR ALIGN="LEFT"/>FK request_id<BR ALIGN="LEFT"/>FK status_id<BR ALIGN="LEFT"/>FK changed_by_user_id<BR ALIGN="LEFT"/>changed_at</TD></TR>
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#557F97">
+      <TR><TD BGCOLOR="#557F97"><FONT COLOR="white"><B>case_status_history</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK status_event_id<BR ALIGN="LEFT"/>FK case_id<BR ALIGN="LEFT"/>FK status_id<BR ALIGN="LEFT"/>FK changed_by_user_id<BR ALIGN="LEFT"/>changed_at</TD></TR>
     </TABLE>>];
 
-  approvals [label=<
-    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#557F97">
-      <TR><TD BGCOLOR="#557F97"><FONT COLOR="white"><B>approvals</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT">PK approval_id<BR ALIGN="LEFT"/>FK request_id<BR ALIGN="LEFT"/>FK decided_by<BR ALIGN="LEFT"/>decision<BR ALIGN="LEFT"/>decision_at</TD></TR>
+  closure [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#557F97">
+      <TR><TD BGCOLOR="#557F97"><FONT COLOR="white"><B>closure_decisions</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK closure_decision_id<BR ALIGN="LEFT"/>FK case_id<BR ALIGN="LEFT"/>FK decided_by_user_id<BR ALIGN="LEFT"/>outcome<BR ALIGN="LEFT"/>decided_at</TD></TR>
     </TABLE>>];
 
-  etl_runs [label=<
-    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5C5855">
-      <TR><TD BGCOLOR="#5C5855"><FONT COLOR="white"><B>etl_runs</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT">PK run_id<BR ALIGN="LEFT"/>source_file<BR ALIGN="LEFT"/>rows_received<BR ALIGN="LEFT"/>rows_accepted<BR ALIGN="LEFT"/>rows_rejected<BR ALIGN="LEFT"/>run_status</TD></TR>
+  runs [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#5C5855">
+      <TR><TD BGCOLOR="#5C5855"><FONT COLOR="white"><B>validation_runs</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT">PK validation_run_id<BR ALIGN="LEFT"/>FK data_partner_id<BR ALIGN="LEFT"/>reporting_week<BR ALIGN="LEFT"/>source_file_name<BR ALIGN="LEFT"/>row counts<BR ALIGN="LEFT"/>run_status</TD></TR>
     </TABLE>>];
 
-  dq_issues [label=<
-    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5C5855">
+  issues [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#5C5855">
       <TR><TD BGCOLOR="#5C5855"><FONT COLOR="white"><B>data_quality_issues</B></FONT></TD></TR>
-      <TR><TD ALIGN="LEFT">PK issue_id<BR ALIGN="LEFT"/>FK run_id<BR ALIGN="LEFT"/>FK request_id<BR ALIGN="LEFT"/>rule_code<BR ALIGN="LEFT"/>severity<BR ALIGN="LEFT"/>detected_at</TD></TR>
+      <TR><TD ALIGN="LEFT">PK issue_id<BR ALIGN="LEFT"/>FK validation_run_id<BR ALIGN="LEFT"/>FK case_id<BR ALIGN="LEFT"/>rule_code<BR ALIGN="LEFT"/>severity<BR ALIGN="LEFT"/>detected_at</TD></TR>
     </TABLE>>];
 
-  users -> requests [label=" requester", fontname="Arial", fontsize=9];
-  departments -> requests [label=" department", fontname="Arial", fontsize=9];
-  request_types -> requests [label=" type", fontname="Arial", fontsize=9];
-  statuses -> requests [label=" current status", fontname="Arial", fontsize=9];
-  requests -> history;
+  users -> cases [label=" opens"];
+  partners -> cases [label=" affected partner"];
+  teams -> cases [label=" owner"];
+  types -> cases [label=" issue type"];
+  statuses -> cases [label=" current status"];
+  cases -> history;
   statuses -> history;
   users -> history;
-  requests -> approvals;
-  users -> approvals;
-  etl_runs -> dq_issues;
-  requests -> dq_issues [style=dashed];
+  cases -> closure;
+  users -> closure;
+  partners -> runs;
+  runs -> issues;
+  cases -> issues [style=dashed];
+
+  { rank=same; users; partners; teams; types; statuses; }
+  { rank=same; history; closure; }
+  { rank=same; runs; issues; }
 }

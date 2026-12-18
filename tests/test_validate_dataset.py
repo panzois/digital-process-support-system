@@ -18,36 +18,53 @@ class DatasetValidationTests(unittest.TestCase):
         errors = [issue for issue in validate_rows(self.rows) if issue.severity == "ERROR"]
         self.assertEqual([], errors)
 
-    def test_duplicate_request_id_is_detected(self) -> None:
+    def test_duplicate_case_id_is_detected(self) -> None:
         rows = copy.deepcopy(self.rows)
-        rows[1]["request_id"] = rows[0]["request_id"]
+        rows[1]["case_id"] = rows[0]["case_id"]
         self.assertIn("DQ_DUPLICATE_ID", self.rule_codes(rows))
 
-    def test_terminal_request_requires_decision_date(self) -> None:
+    def test_terminal_case_requires_closed_at(self) -> None:
         rows = copy.deepcopy(self.rows)
-        rows[0]["status"] = "Completed"
-        rows[0]["decision_date"] = ""
-        rows[0]["processing_hours"] = ""
+        rows[0]["status"] = "Resolved"
+        rows[0]["closed_at"] = ""
+        rows[0]["resolution_hours"] = ""
         self.assertIn("DQ_TERMINAL_DATE", self.rule_codes(rows))
 
-    def test_decision_cannot_precede_submission(self) -> None:
+    def test_closed_at_cannot_precede_opened_at(self) -> None:
         rows = copy.deepcopy(self.rows)
-        rows[0]["status"] = "Completed"
-        rows[0]["submission_date"] = "2026-03-10 10:00"
-        rows[0]["decision_date"] = "2026-03-09 10:00"
-        rows[0]["processing_hours"] = "-24.0"
+        rows[0]["status"] = "Resolved"
+        rows[0]["opened_at"] = "2026-03-10 10:00"
+        rows[0]["closed_at"] = "2026-03-09 10:00"
+        rows[0]["resolution_hours"] = "-24.0"
         self.assertIn("DQ_DATE_ORDER", self.rule_codes(rows))
 
-    def test_request_type_must_match_department(self) -> None:
+    def test_issue_type_must_match_owner_team(self) -> None:
         rows = copy.deepcopy(self.rows)
-        rows[0]["department"] = "IT Support"
-        rows[0]["request_type"] = "Expense Query"
-        self.assertIn("DQ_REQUEST_TYPE", self.rule_codes(rows))
+        rows[0]["owner_team"] = "Data Intake Operations"
+        rows[0]["issue_type"] = "Unknown Product Codes"
+        self.assertIn("DQ_ISSUE_TYPE", self.rule_codes(rows))
 
     def test_sla_must_match_governed_reference(self) -> None:
         rows = copy.deepcopy(self.rows)
         rows[0]["sla_hours"] = "999"
         self.assertIn("DQ_SLA_REFERENCE", self.rule_codes(rows))
+
+    def test_unknown_data_partner_is_detected(self) -> None:
+        rows = copy.deepcopy(self.rows)
+        rows[0]["data_partner"] = "Unknown Partner"
+        self.assertIn("DQ_DATA_PARTNER", self.rule_codes(rows))
+
+    def test_source_file_week_must_match_reporting_week(self) -> None:
+        rows = copy.deepcopy(self.rows)
+        rows[0]["source_file_name"] = rows[0]["source_file_name"].replace(
+            "_sales.csv", "_sales_v2.csv"
+        )
+        self.assertIn("DQ_SOURCE_FILE", self.rule_codes(rows))
+
+    def test_reporting_week_must_start_on_monday(self) -> None:
+        rows = copy.deepcopy(self.rows)
+        rows[0]["reporting_week"] = "2026-03-10"
+        self.assertIn("DQ_REPORTING_WEEK_START", self.rule_codes(rows))
 
 
 if __name__ == "__main__":

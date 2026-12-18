@@ -1,19 +1,21 @@
 # Requirements traceability
 
-This document links the main business and functional requirements to the repository evidence available in the current portfolio release.
+This matrix links the main requirements of the fictional retail data-quality case-management scenario to repository evidence.
 
 | Requirement | Repository evidence | Status |
 |---|---|---|
-| Digital request submission design | FRS and use-case documentation | Designed |
+| Register a data-quality case | FRS and use-case documentation | Designed |
+| Capture partner, reporting week, and source file | SQL schema, data dictionary, sample dataset | Implemented |
 | Centralized relational storage | `Database/digital_process_support_schema.sql` | Implemented as SQL schema |
-| Department and priority classification | SQL schema, data dictionary, sample dataset | Implemented |
-| Request lifecycle management | Status reference data and `request_status_history` | Implemented as SQL design |
-| Status visibility | Functional specification and analytical dataset | Designed |
-| Reporting-ready structured export | `data/sample_requests.csv` | Implemented |
+| Governed owner-team and issue-type classification | SQL schema, validator, data dictionary | Implemented |
+| Case lifecycle management | Status reference data and `case_status_history` | Implemented as SQL design |
+| Status and audit visibility | Functional specification and relational model | Designed |
+| Reporting-ready structured export | `data/sample_cases.csv` | Implemented |
 | Resolution-time measurement | Dataset fields and analytical SQL | Implemented |
-| SLA monitoring | Dataset, validator warnings, and analytical SQL | Implemented |
-| Data-quality controls | `src/validate_dataset.py` and automated tests | Implemented |
+| SLA and backlog monitoring | Dataset, validator warnings, and analytical SQL | Implemented |
+| Data-partner and filename consistency controls | `src/validate_dataset.py` and automated tests | Implemented |
 | Power BI dashboard | Dataset and KPI specification only | Planned |
+| Production file transfer and ingestion | None | Out of scope |
 | Authentication and notifications | Documentation only | Out of scope |
 | Production deployment | None | Out of scope |
 

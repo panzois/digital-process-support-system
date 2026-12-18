@@ -1,69 +1,82 @@
 -- Operational KPI queries for the Digital Process Support System.
+-- Business context: synthetic data-quality cases for scheduled retail partner deliveries.
 -- Run after creating and loading the operational schema.
 
--- Request volume by current status.
-SELECT s.status_name, COUNT(*) AS request_count
-FROM requests r
-JOIN statuses s ON s.status_id = r.current_status_id
+-- Case volume by current status.
+SELECT s.status_name, COUNT(*) AS case_count
+FROM cases c
+JOIN statuses s ON s.status_id = c.current_status_id
 GROUP BY s.status_name
-ORDER BY request_count DESC;
+ORDER BY case_count DESC;
 
--- Current backlog by department and priority.
+-- Current backlog by owner team and priority.
 SELECT
-  d.department_name,
-  r.priority,
+  ot.team_name,
+  c.priority,
   COUNT(*) AS backlog_count
-FROM requests r
-JOIN departments d ON d.department_id = r.department_id
-JOIN statuses s ON s.status_id = r.current_status_id
+FROM cases c
+JOIN operational_teams ot ON ot.team_id = c.owner_team_id
+JOIN statuses s ON s.status_id = c.current_status_id
 WHERE s.is_terminal = FALSE
-GROUP BY d.department_name, r.priority
-ORDER BY d.department_name, backlog_count DESC;
+GROUP BY ot.team_name, c.priority
+ORDER BY ot.team_name, backlog_count DESC;
 
--- Average processing hours for terminal requests.
+-- Open cases by data partner and reporting week.
 SELECT
-  d.department_name,
-  ROUND(AVG(TIMESTAMPDIFF(MINUTE, r.submitted_at, r.resolved_at)) / 60, 2)
-    AS average_processing_hours
-FROM requests r
-JOIN departments d ON d.department_id = r.department_id
-WHERE r.resolved_at IS NOT NULL
-GROUP BY d.department_name
-ORDER BY average_processing_hours DESC;
+  dp.partner_name,
+  c.reporting_week,
+  COUNT(*) AS open_case_count
+FROM cases c
+JOIN data_partners dp ON dp.data_partner_id = c.data_partner_id
+JOIN statuses s ON s.status_id = c.current_status_id
+WHERE s.is_terminal = FALSE
+GROUP BY dp.partner_name, c.reporting_week
+ORDER BY c.reporting_week DESC, open_case_count DESC;
 
--- SLA compliance by request type.
+-- Average resolution hours for terminal cases.
 SELECT
-  rt.request_type_name,
-  COUNT(*) AS resolved_requests,
+  ot.team_name,
+  ROUND(AVG(TIMESTAMPDIFF(MINUTE, c.opened_at, c.closed_at)) / 60, 2)
+    AS average_resolution_hours
+FROM cases c
+JOIN operational_teams ot ON ot.team_id = c.owner_team_id
+WHERE c.closed_at IS NOT NULL
+GROUP BY ot.team_name
+ORDER BY average_resolution_hours DESC;
+
+-- SLA compliance by issue type.
+SELECT
+  ct.case_type_name,
+  COUNT(*) AS resolved_cases,
   SUM(
-    TIMESTAMPDIFF(HOUR, r.submitted_at, r.resolved_at) <= rt.default_sla_hours
+    TIMESTAMPDIFF(HOUR, c.opened_at, c.closed_at) <= ct.default_sla_hours
   ) AS within_sla,
   ROUND(
     100 * AVG(
-      TIMESTAMPDIFF(HOUR, r.submitted_at, r.resolved_at) <= rt.default_sla_hours
+      TIMESTAMPDIFF(HOUR, c.opened_at, c.closed_at) <= ct.default_sla_hours
     ),
     1
   ) AS sla_compliance_pct
-FROM requests r
-JOIN request_types rt ON rt.request_type_id = r.request_type_id
-WHERE r.resolved_at IS NOT NULL
-GROUP BY rt.request_type_name
+FROM cases c
+JOIN case_types ct ON ct.case_type_id = c.case_type_id
+WHERE c.closed_at IS NOT NULL
+GROUP BY ct.case_type_name
 ORDER BY sla_compliance_pct DESC;
 
--- Monthly submitted and resolved volume.
+-- Monthly opened and resolved volume.
 SELECT
-  DATE_FORMAT(r.submitted_at, '%Y-%m') AS submission_month,
-  COUNT(*) AS submitted_requests,
-  SUM(r.resolved_at IS NOT NULL) AS resolved_requests
-FROM requests r
-GROUP BY DATE_FORMAT(r.submitted_at, '%Y-%m')
-ORDER BY submission_month;
+  DATE_FORMAT(c.opened_at, '%Y-%m') AS opened_month,
+  COUNT(*) AS opened_cases,
+  SUM(c.closed_at IS NOT NULL) AS resolved_or_rejected_cases
+FROM cases c
+GROUP BY DATE_FORMAT(c.opened_at, '%Y-%m')
+ORDER BY opened_month;
 
--- Data-quality issues by rule and severity.
+-- Source-data quality issues by rule and severity.
 SELECT
-  dq.severity,
-  dq.rule_code,
+  dqi.severity,
+  dqi.rule_code,
   COUNT(*) AS issue_count
-FROM data_quality_issues dq
-GROUP BY dq.severity, dq.rule_code
-ORDER BY dq.severity DESC, issue_count DESC;
+FROM data_quality_issues dqi
+GROUP BY dqi.severity, dqi.rule_code
+ORDER BY dqi.severity DESC, issue_count DESC;

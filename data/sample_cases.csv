@@ -1,0 +1,121 @@
+case_id,analyst_ref,data_partner,reporting_week,source_file_name,owner_team,issue_type,priority,opened_at,closed_at,status,resolution_hours,sla_hours
+DQC-0047,ANL-1021,Beacon Market,2026-01-05,BCN_2026W02_sales.csv,Reference Data Operations,Unknown Product Codes,High,2026-01-07 10:45,2026-01-08 09:45,Resolved,23.0,36
+DQC-0004,ANL-1028,Atlas Retail,2026-01-05,ATL_2026W02_sales.csv,Reference Data Operations,Reference Data Mismatch,High,2026-01-09 13:15,2026-01-10 11:21,Rejected,22.1,48
+DQC-0116,ANL-1151,Beacon Market,2026-01-05,BCN_2026W02_sales.csv,Data Intake Operations,Schema Mismatch,Low,2026-01-11 09:30,2026-01-14 12:12,Resolved,74.7,24
+DQC-0072,ANL-1066,Cedar Stores,2026-01-12,CDR_2026W03_sales.csv,Reference Data Operations,Unknown Product Codes,Medium,2026-01-12 10:45,,Open,,36
+DQC-0119,ANL-1122,Cedar Stores,2026-01-12,CDR_2026W03_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-01-14 08:15,2026-01-15 13:09,Resolved,28.9,24
+DQC-0003,ANL-1026,Delta Shop Network,2026-01-12,DLT_2026W03_sales.csv,Data Quality Operations,Missing Store Data,Low,2026-01-14 11:30,2026-01-17 18:54,Resolved,79.4,24
+DQC-0022,ANL-1020,Cedar Stores,2026-01-12,CDR_2026W03_sales.csv,Data Quality Operations,Duplicate Records,High,2026-01-15 15:15,,In Investigation,,24
+DQC-0046,ANL-1055,Beacon Market,2026-01-12,BCN_2026W03_sales.csv,Reference Data Operations,Unknown Product Codes,Medium,2026-01-16 11:00,2026-01-17 03:36,Resolved,16.6,36
+DQC-0078,ANL-1017,Delta Shop Network,2026-01-12,DLT_2026W03_sales.csv,Reference Data Operations,Unknown Product Codes,Medium,2026-01-17 09:45,2026-01-18 03:33,Resolved,17.8,36
+DQC-0013,ANL-1064,Atlas Retail,2026-01-19,ATL_2026W04_sales.csv,Data Quality Operations,Unexpected Sales Movement,Medium,2026-01-19 13:45,2026-01-20 21:45,Resolved,32.0,12
+DQC-0081,ANL-1068,Beacon Market,2026-01-19,BCN_2026W04_sales.csv,Reference Data Operations,Unknown Product Codes,Low,2026-01-20 15:45,2026-01-21 10:15,Resolved,18.5,36
+DQC-0021,ANL-1143,Beacon Market,2026-01-19,BCN_2026W04_sales.csv,Data Quality Operations,Unexpected Sales Movement,Medium,2026-01-23 09:30,,Awaiting Partner,,12
+DQC-0093,ANL-1098,Beacon Market,2026-01-19,BCN_2026W04_sales.csv,Data Intake Operations,Schema Mismatch,Medium,2026-01-25 12:45,,Open,,24
+DQC-0060,ANL-1065,Cedar Stores,2026-01-26,CDR_2026W05_sales.csv,Data Intake Operations,Schema Mismatch,Medium,2026-01-29 15:30,,Awaiting Partner,,24
+DQC-0057,ANL-1129,Delta Shop Network,2026-01-26,DLT_2026W05_sales.csv,Data Intake Operations,Schema Mismatch,Low,2026-01-30 08:30,,In Investigation,,24
+DQC-0007,ANL-1158,Cedar Stores,2026-01-26,CDR_2026W05_sales.csv,Reference Data Operations,Reference Data Mismatch,Low,2026-01-30 10:45,,Open,,48
+DQC-0107,ANL-1031,Cedar Stores,2026-01-26,CDR_2026W05_sales.csv,Reference Data Operations,Reference Data Mismatch,Low,2026-01-31 16:00,2026-02-01 21:24,Resolved,29.4,48
+DQC-0095,ANL-1033,Atlas Retail,2026-02-02,ATL_2026W06_sales.csv,Partner Support,Repeated Submission Failure,Low,2026-02-04 12:15,2026-02-05 12:03,Resolved,23.8,24
+DQC-0029,ANL-1111,Atlas Retail,2026-02-02,ATL_2026W06_sales.csv,Data Intake Operations,Late Delivery,High,2026-02-04 15:45,2026-02-05 14:45,Resolved,23.0,12
+DQC-0101,ANL-1118,Atlas Retail,2026-02-02,ATL_2026W06_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-02-07 08:30,,Open,,24
+DQC-0084,ANL-1038,Cedar Stores,2026-02-02,CDR_2026W06_sales.csv,Reference Data Operations,Reference Data Mismatch,Low,2026-02-07 09:15,2026-02-07 19:51,Resolved,10.6,48
+DQC-0094,ANL-1174,Delta Shop Network,2026-02-02,DLT_2026W06_sales.csv,Data Quality Operations,Missing Store Data,Low,2026-02-07 11:15,,In Investigation,,24
+DQC-0088,ANL-1016,Atlas Retail,2026-02-09,ATL_2026W07_sales.csv,Data Intake Operations,Late Delivery,High,2026-02-09 08:00,2026-02-09 23:12,Resolved,15.2,12
+DQC-0097,ANL-1045,Delta Shop Network,2026-02-09,DLT_2026W07_sales.csv,Data Intake Operations,Late Delivery,Medium,2026-02-09 17:30,,In Investigation,,12
+DQC-0017,ANL-1160,Beacon Market,2026-02-09,BCN_2026W07_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-02-10 11:15,,Open,,24
+DQC-0065,ANL-1160,Atlas Retail,2026-02-09,ATL_2026W07_sales.csv,Data Quality Operations,Unexpected Sales Movement,Medium,2026-02-14 15:45,2026-02-15 14:21,Rejected,22.6,12
+DQC-0066,ANL-1069,Delta Shop Network,2026-02-09,DLT_2026W07_sales.csv,Data Intake Operations,Schema Mismatch,High,2026-02-14 16:00,2026-02-15 05:42,Resolved,13.7,24
+DQC-0028,ANL-1134,Cedar Stores,2026-02-16,CDR_2026W08_sales.csv,Data Intake Operations,Late Delivery,Low,2026-02-16 14:15,2026-02-18 09:09,Resolved,42.9,12
+DQC-0082,ANL-1134,Atlas Retail,2026-02-16,ATL_2026W08_sales.csv,Data Quality Operations,Unexpected Sales Movement,Urgent,2026-02-17 17:15,,In Investigation,,12
+DQC-0069,ANL-1048,Delta Shop Network,2026-02-16,DLT_2026W08_sales.csv,Data Quality Operations,Duplicate Records,Urgent,2026-02-18 10:30,2026-02-18 20:24,Resolved,9.9,24
+DQC-0058,ANL-1153,Cedar Stores,2026-02-16,CDR_2026W08_sales.csv,Data Intake Operations,Schema Mismatch,Medium,2026-02-18 15:15,2026-02-20 04:15,Resolved,37.0,24
+DQC-0027,ANL-1175,Cedar Stores,2026-02-16,CDR_2026W08_sales.csv,Data Intake Operations,Schema Mismatch,Low,2026-02-20 17:30,2026-02-22 22:30,Rejected,53.0,24
+DQC-0012,ANL-1166,Atlas Retail,2026-02-16,ATL_2026W08_sales.csv,Data Intake Operations,Late Delivery,Low,2026-02-21 16:15,2026-02-24 19:33,Resolved,75.3,12
+DQC-0074,ANL-1113,Atlas Retail,2026-02-23,ATL_2026W09_sales.csv,Reference Data Operations,Unknown Product Codes,Medium,2026-02-25 14:15,2026-02-26 20:57,Rejected,30.7,36
+DQC-0109,ANL-1140,Delta Shop Network,2026-02-23,DLT_2026W09_sales.csv,Reference Data Operations,Unknown Product Codes,Medium,2026-02-28 13:30,2026-03-02 04:06,Resolved,38.6,36
+DQC-0033,ANL-1080,Atlas Retail,2026-03-02,ATL_2026W10_sales.csv,Partner Support,Repeated Submission Failure,High,2026-03-03 08:45,2026-03-03 22:09,Resolved,13.4,24
+DQC-0079,ANL-1069,Atlas Retail,2026-03-02,ATL_2026W10_sales.csv,Data Quality Operations,Unexpected Sales Movement,Medium,2026-03-04 10:45,2026-03-06 09:03,Resolved,46.3,12
+DQC-0032,ANL-1092,Cedar Stores,2026-03-02,CDR_2026W10_sales.csv,Partner Support,Repeated Submission Failure,Low,2026-03-04 15:45,2026-03-06 23:09,Resolved,55.4,24
+DQC-0106,ANL-1173,Atlas Retail,2026-03-02,ATL_2026W10_sales.csv,Data Intake Operations,Late Delivery,Low,2026-03-06 15:00,2026-03-08 16:00,Rejected,49.0,12
+DQC-0010,ANL-1140,Beacon Market,2026-03-09,BCN_2026W11_sales.csv,Partner Support,Repeated Submission Failure,Low,2026-03-14 11:15,,Open,,24
+DQC-0061,ANL-1061,Beacon Market,2026-03-16,BCN_2026W12_sales.csv,Reference Data Operations,Unknown Product Codes,High,2026-03-20 12:30,,In Investigation,,36
+DQC-0073,ANL-1133,Cedar Stores,2026-03-16,CDR_2026W12_sales.csv,Partner Support,Repeated Submission Failure,Urgent,2026-03-21 09:30,2026-03-21 20:48,Resolved,11.3,24
+DQC-0112,ANL-1108,Atlas Retail,2026-03-16,ATL_2026W12_sales.csv,Data Quality Operations,Duplicate Records,High,2026-03-22 13:30,2026-03-23 07:12,Resolved,17.7,24
+DQC-0098,ANL-1126,Atlas Retail,2026-03-23,ATL_2026W13_sales.csv,Reference Data Operations,Reference Data Mismatch,Medium,2026-03-23 09:15,2026-03-23 19:27,Resolved,10.2,48
+DQC-0052,ANL-1027,Beacon Market,2026-03-23,BCN_2026W13_sales.csv,Data Intake Operations,Schema Mismatch,Low,2026-03-26 14:00,,In Investigation,,24
+DQC-0062,ANL-1175,Beacon Market,2026-03-23,BCN_2026W13_sales.csv,Partner Support,Repeated Submission Failure,High,2026-03-28 17:00,,Awaiting Partner,,24
+DQC-0039,ANL-1122,Beacon Market,2026-03-30,BCN_2026W14_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-03-30 08:45,,In Investigation,,24
+DQC-0051,ANL-1005,Delta Shop Network,2026-03-30,DLT_2026W14_sales.csv,Data Intake Operations,Late Delivery,High,2026-03-31 08:15,,In Investigation,,12
+DQC-0080,ANL-1089,Beacon Market,2026-03-30,BCN_2026W14_sales.csv,Data Intake Operations,Schema Mismatch,Medium,2026-03-31 13:15,2026-04-01 05:03,Resolved,15.8,24
+DQC-0009,ANL-1006,Atlas Retail,2026-03-30,ATL_2026W14_sales.csv,Data Intake Operations,Schema Mismatch,Low,2026-03-31 16:30,,In Investigation,,24
+DQC-0043,ANL-1021,Cedar Stores,2026-03-30,CDR_2026W14_sales.csv,Partner Support,Repeated Submission Failure,High,2026-04-02 13:30,2026-04-02 21:18,Resolved,7.8,24
+DQC-0113,ANL-1089,Beacon Market,2026-03-30,BCN_2026W14_sales.csv,Reference Data Operations,Reference Data Mismatch,Low,2026-04-02 13:30,2026-04-04 20:48,Resolved,55.3,48
+DQC-0042,ANL-1134,Beacon Market,2026-03-30,BCN_2026W14_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-04-03 13:30,2026-04-04 22:30,Rejected,33.0,24
+DQC-0026,ANL-1097,Cedar Stores,2026-03-30,CDR_2026W14_sales.csv,Data Intake Operations,Late Delivery,High,2026-04-05 14:15,,In Investigation,,12
+DQC-0120,ANL-1134,Beacon Market,2026-04-06,BCN_2026W15_sales.csv,Reference Data Operations,Reference Data Mismatch,Medium,2026-04-06 10:30,2026-04-07 17:54,Resolved,31.4,48
+DQC-0056,ANL-1141,Beacon Market,2026-04-06,BCN_2026W15_sales.csv,Data Intake Operations,Schema Mismatch,Medium,2026-04-09 15:15,2026-04-10 23:45,Resolved,32.5,24
+DQC-0031,ANL-1068,Beacon Market,2026-04-06,BCN_2026W15_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-04-11 14:15,2026-04-12 17:15,Resolved,27.0,24
+DQC-0015,ANL-1063,Atlas Retail,2026-04-06,ATL_2026W15_sales.csv,Data Intake Operations,Schema Mismatch,Medium,2026-04-12 11:30,2026-04-13 19:06,Resolved,31.6,24
+DQC-0014,ANL-1073,Cedar Stores,2026-04-06,CDR_2026W15_sales.csv,Reference Data Operations,Unknown Product Codes,Urgent,2026-04-12 17:30,2026-04-12 23:18,Resolved,5.8,36
+DQC-0050,ANL-1171,Atlas Retail,2026-04-13,ATL_2026W16_sales.csv,Data Quality Operations,Duplicate Records,High,2026-04-14 08:45,,Awaiting Partner,,24
+DQC-0008,ANL-1043,Cedar Stores,2026-04-13,CDR_2026W16_sales.csv,Reference Data Operations,Reference Data Mismatch,High,2026-04-14 09:45,2026-04-15 11:33,Resolved,25.8,48
+DQC-0019,ANL-1138,Beacon Market,2026-04-13,BCN_2026W16_sales.csv,Data Quality Operations,Duplicate Records,Medium,2026-04-16 17:30,,In Investigation,,24
+DQC-0045,ANL-1082,Cedar Stores,2026-04-13,CDR_2026W16_sales.csv,Partner Support,Repeated Submission Failure,Low,2026-04-17 12:45,2026-04-20 03:09,Resolved,62.4,24
+DQC-0063,ANL-1042,Delta Shop Network,2026-04-13,DLT_2026W16_sales.csv,Partner Support,Repeated Submission Failure,High,2026-04-19 11:15,2026-04-20 21:15,Resolved,34.0,24
+DQC-0041,ANL-1054,Cedar Stores,2026-04-13,CDR_2026W16_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-04-19 12:30,2026-04-20 07:54,Resolved,19.4,24
+DQC-0103,ANL-1069,Beacon Market,2026-04-20,BCN_2026W17_sales.csv,Partner Support,Repeated Submission Failure,High,2026-04-22 08:30,2026-04-23 05:30,Resolved,21.0,24
+DQC-0083,ANL-1137,Atlas Retail,2026-04-20,ATL_2026W17_sales.csv,Reference Data Operations,Unknown Product Codes,Medium,2026-04-24 14:45,2026-04-25 07:45,Resolved,17.0,36
+DQC-0099,ANL-1119,Atlas Retail,2026-04-20,ATL_2026W17_sales.csv,Partner Support,Repeated Submission Failure,High,2026-04-24 17:00,2026-04-25 07:54,Resolved,14.9,24
+DQC-0091,ANL-1012,Delta Shop Network,2026-04-27,DLT_2026W18_sales.csv,Reference Data Operations,Reference Data Mismatch,Low,2026-04-27 17:30,,Open,,48
+DQC-0001,ANL-1020,Beacon Market,2026-04-27,BCN_2026W18_sales.csv,Reference Data Operations,Unknown Product Codes,High,2026-04-29 10:45,2026-04-30 16:15,Resolved,29.5,36
+DQC-0102,ANL-1030,Atlas Retail,2026-04-27,ATL_2026W18_sales.csv,Reference Data Operations,Unknown Product Codes,Medium,2026-04-29 10:45,2026-04-29 23:51,Resolved,13.1,36
+DQC-0104,ANL-1108,Cedar Stores,2026-04-27,CDR_2026W18_sales.csv,Data Quality Operations,Unexpected Sales Movement,Urgent,2026-04-29 10:45,2026-04-29 18:09,Resolved,7.4,12
+DQC-0108,ANL-1128,Atlas Retail,2026-04-27,ATL_2026W18_sales.csv,Partner Support,Repeated Submission Failure,Low,2026-04-30 09:30,2026-05-02 11:30,Resolved,50.0,24
+DQC-0005,ANL-1154,Beacon Market,2026-04-27,BCN_2026W18_sales.csv,Reference Data Operations,Reference Data Mismatch,Medium,2026-05-02 08:45,2026-05-02 12:33,Resolved,3.8,48
+DQC-0040,ANL-1025,Delta Shop Network,2026-04-27,DLT_2026W18_sales.csv,Data Intake Operations,Late Delivery,Medium,2026-05-02 16:00,2026-05-03 02:18,Resolved,10.3,12
+DQC-0024,ANL-1163,Atlas Retail,2026-05-04,ATL_2026W19_sales.csv,Partner Support,Repeated Submission Failure,Low,2026-05-05 14:00,2026-05-07 05:54,Resolved,39.9,24
+DQC-0071,ANL-1180,Delta Shop Network,2026-05-04,DLT_2026W19_sales.csv,Reference Data Operations,Unknown Product Codes,Medium,2026-05-07 14:15,2026-05-08 01:15,Resolved,11.0,36
+DQC-0049,ANL-1098,Cedar Stores,2026-05-04,CDR_2026W19_sales.csv,Reference Data Operations,Reference Data Mismatch,Medium,2026-05-08 10:30,2026-05-09 05:00,Resolved,18.5,48
+DQC-0111,ANL-1140,Cedar Stores,2026-05-04,CDR_2026W19_sales.csv,Data Intake Operations,Late Delivery,Low,2026-05-09 11:45,2026-05-11 15:57,Resolved,52.2,12
+DQC-0034,ANL-1031,Beacon Market,2026-05-04,BCN_2026W19_sales.csv,Data Quality Operations,Duplicate Records,Medium,2026-05-09 12:00,2026-05-10 19:06,Resolved,31.1,24
+DQC-0023,ANL-1120,Delta Shop Network,2026-05-04,DLT_2026W19_sales.csv,Data Quality Operations,Duplicate Records,Urgent,2026-05-10 11:15,,In Investigation,,24
+DQC-0018,ANL-1146,Beacon Market,2026-05-11,BCN_2026W20_sales.csv,Partner Support,Repeated Submission Failure,High,2026-05-11 15:45,2026-05-12 14:15,Resolved,22.5,24
+DQC-0068,ANL-1156,Delta Shop Network,2026-05-11,DLT_2026W20_sales.csv,Data Intake Operations,Late Delivery,Medium,2026-05-12 13:00,,In Investigation,,12
+DQC-0087,ANL-1165,Atlas Retail,2026-05-11,ATL_2026W20_sales.csv,Data Intake Operations,Schema Mismatch,High,2026-05-12 16:30,,Awaiting Partner,,24
+DQC-0117,ANL-1090,Delta Shop Network,2026-05-11,DLT_2026W20_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-05-15 13:15,2026-05-16 14:33,Resolved,25.3,24
+DQC-0020,ANL-1006,Atlas Retail,2026-05-11,ATL_2026W20_sales.csv,Data Intake Operations,Late Delivery,Urgent,2026-05-15 14:00,2026-05-15 22:30,Resolved,8.5,12
+DQC-0067,ANL-1043,Atlas Retail,2026-05-18,ATL_2026W21_sales.csv,Partner Support,Repeated Submission Failure,High,2026-05-19 08:45,2026-05-19 21:15,Resolved,12.5,24
+DQC-0090,ANL-1019,Delta Shop Network,2026-05-18,DLT_2026W21_sales.csv,Reference Data Operations,Reference Data Mismatch,Medium,2026-05-19 10:30,,In Investigation,,48
+DQC-0070,ANL-1070,Delta Shop Network,2026-05-18,DLT_2026W21_sales.csv,Data Intake Operations,Late Delivery,Urgent,2026-05-19 14:30,2026-05-19 19:06,Resolved,4.6,12
+DQC-0085,ANL-1013,Beacon Market,2026-05-18,BCN_2026W21_sales.csv,Reference Data Operations,Reference Data Mismatch,High,2026-05-23 16:15,,In Investigation,,48
+DQC-0059,ANL-1001,Delta Shop Network,2026-05-25,DLT_2026W22_sales.csv,Data Quality Operations,Missing Store Data,Low,2026-05-25 12:45,2026-05-25 23:15,Resolved,10.5,24
+DQC-0110,ANL-1096,Delta Shop Network,2026-05-25,DLT_2026W22_sales.csv,Data Quality Operations,Duplicate Records,High,2026-05-25 13:00,2026-05-26 10:00,Resolved,21.0,24
+DQC-0038,ANL-1168,Beacon Market,2026-05-25,BCN_2026W22_sales.csv,Reference Data Operations,Reference Data Mismatch,High,2026-05-27 16:00,2026-05-28 00:12,Resolved,8.2,48
+DQC-0086,ANL-1139,Cedar Stores,2026-05-25,CDR_2026W22_sales.csv,Data Intake Operations,Schema Mismatch,High,2026-05-28 11:15,2026-05-29 13:39,Resolved,26.4,24
+DQC-0044,ANL-1150,Atlas Retail,2026-05-25,ATL_2026W22_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-05-31 10:45,2026-06-02 06:33,Resolved,43.8,24
+DQC-0105,ANL-1179,Beacon Market,2026-06-01,BCN_2026W23_sales.csv,Reference Data Operations,Unknown Product Codes,Medium,2026-06-01 10:00,,Awaiting Partner,,36
+DQC-0037,ANL-1070,Beacon Market,2026-06-01,BCN_2026W23_sales.csv,Data Intake Operations,Late Delivery,Urgent,2026-06-01 14:45,,Awaiting Partner,,12
+DQC-0096,ANL-1110,Cedar Stores,2026-06-01,CDR_2026W23_sales.csv,Reference Data Operations,Reference Data Mismatch,Medium,2026-06-02 10:15,2026-06-03 11:03,Rejected,24.8,48
+DQC-0100,ANL-1006,Beacon Market,2026-06-01,BCN_2026W23_sales.csv,Data Quality Operations,Unexpected Sales Movement,Medium,2026-06-03 13:15,,Open,,12
+DQC-0076,ANL-1017,Atlas Retail,2026-06-01,ATL_2026W23_sales.csv,Data Intake Operations,Schema Mismatch,Low,2026-06-03 14:15,2026-06-05 05:27,Resolved,39.2,24
+DQC-0025,ANL-1142,Cedar Stores,2026-06-01,CDR_2026W23_sales.csv,Data Quality Operations,Unexpected Sales Movement,High,2026-06-03 17:00,2026-06-03 23:42,Rejected,6.7,12
+DQC-0114,ANL-1012,Beacon Market,2026-06-01,BCN_2026W23_sales.csv,Data Quality Operations,Missing Store Data,Medium,2026-06-06 16:15,2026-06-06 19:09,Resolved,2.9,24
+DQC-0006,ANL-1121,Cedar Stores,2026-06-08,CDR_2026W24_sales.csv,Data Quality Operations,Unexpected Sales Movement,High,2026-06-08 09:45,,Open,,12
+DQC-0077,ANL-1129,Atlas Retail,2026-06-08,ATL_2026W24_sales.csv,Data Intake Operations,Schema Mismatch,Medium,2026-06-09 08:00,,In Investigation,,24
+DQC-0011,ANL-1038,Atlas Retail,2026-06-08,ATL_2026W24_sales.csv,Reference Data Operations,Reference Data Mismatch,Urgent,2026-06-09 09:45,2026-06-09 14:21,Resolved,4.6,48
+DQC-0055,ANL-1003,Atlas Retail,2026-06-08,ATL_2026W24_sales.csv,Data Intake Operations,Late Delivery,Medium,2026-06-09 15:30,2026-06-10 17:18,Resolved,25.8,12
+DQC-0092,ANL-1122,Beacon Market,2026-06-08,BCN_2026W24_sales.csv,Partner Support,Repeated Submission Failure,High,2026-06-12 14:30,2026-06-12 23:54,Resolved,9.4,24
+DQC-0048,ANL-1030,Atlas Retail,2026-06-15,ATL_2026W25_sales.csv,Data Intake Operations,Schema Mismatch,Low,2026-06-16 08:45,2026-06-18 13:33,Resolved,52.8,24
+DQC-0089,ANL-1077,Cedar Stores,2026-06-15,CDR_2026W25_sales.csv,Reference Data Operations,Reference Data Mismatch,Medium,2026-06-17 15:30,,In Investigation,,48
+DQC-0118,ANL-1050,Cedar Stores,2026-06-15,CDR_2026W25_sales.csv,Data Quality Operations,Unexpected Sales Movement,Medium,2026-06-20 10:45,2026-06-22 09:15,Resolved,46.5,12
+DQC-0064,ANL-1046,Cedar Stores,2026-06-15,CDR_2026W25_sales.csv,Reference Data Operations,Unknown Product Codes,High,2026-06-20 15:30,2026-06-21 01:24,Resolved,9.9,36
+DQC-0075,ANL-1050,Beacon Market,2026-06-22,BCN_2026W26_sales.csv,Data Intake Operations,Schema Mismatch,High,2026-06-22 13:00,2026-06-23 18:30,Resolved,29.5,24
+DQC-0030,ANL-1135,Delta Shop Network,2026-06-22,DLT_2026W26_sales.csv,Reference Data Operations,Reference Data Mismatch,Medium,2026-06-23 17:15,2026-06-24 22:03,Resolved,28.8,48
+DQC-0053,ANL-1086,Delta Shop Network,2026-06-22,DLT_2026W26_sales.csv,Data Intake Operations,Late Delivery,Medium,2026-06-24 08:15,2026-06-25 04:57,Resolved,20.7,12
+DQC-0002,ANL-1138,Cedar Stores,2026-06-22,CDR_2026W26_sales.csv,Data Intake Operations,Schema Mismatch,Medium,2026-06-25 11:15,,Open,,24
+DQC-0115,ANL-1001,Cedar Stores,2026-06-22,CDR_2026W26_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-06-26 08:30,,In Investigation,,24
+DQC-0035,ANL-1155,Beacon Market,2026-06-22,BCN_2026W26_sales.csv,Partner Support,Repeated Submission Failure,Medium,2026-06-26 12:00,2026-06-26 22:00,Resolved,10.0,24
+DQC-0016,ANL-1090,Beacon Market,2026-06-22,BCN_2026W26_sales.csv,Reference Data Operations,Reference Data Mismatch,Medium,2026-06-27 08:30,,Open,,48
+DQC-0036,ANL-1047,Atlas Retail,2026-06-22,ATL_2026W26_sales.csv,Data Quality Operations,Unexpected Sales Movement,Low,2026-06-27 17:45,2026-06-29 02:15,Resolved,32.5,12
+DQC-0054,ANL-1085,Atlas Retail,2026-06-22,ATL_2026W26_sales.csv,Partner Support,Repeated Submission Failure,Urgent,2026-06-28 12:15,2026-06-28 22:21,Resolved,10.1,24

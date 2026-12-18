@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a deterministic synthetic request dataset for the portfolio project."""
+"""Generate a deterministic synthetic data-quality case dataset."""
 
 from __future__ import annotations
 
@@ -10,26 +10,39 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 
-DEPARTMENTS = {
-    "People Operations": ["Employment Letter", "Policy Clarification"],
-    "IT Support": ["System Access"],
-    "Finance Operations": ["Expense Query"],
-    "Facilities": ["Workplace Support"],
+TEAM_CASE_TYPES = {
+    "Data Intake Operations": ["Late Delivery", "Schema Mismatch"],
+    "Data Quality Operations": [
+        "Missing Store Data", "Duplicate Records", "Unexpected Sales Movement",
+    ],
+    "Reference Data Operations": ["Unknown Product Codes", "Reference Data Mismatch"],
+    "Partner Support": ["Repeated Submission Failure"],
+}
+DATA_PARTNERS = {
+    "Atlas Retail": "ATL",
+    "Beacon Market": "BCN",
+    "Cedar Stores": "CDR",
+    "Delta Shop Network": "DLT",
 }
 PRIORITIES = ["Low", "Medium", "High", "Urgent"]
-PRIORITY_WEIGHTS = [0.20, 0.48, 0.24, 0.08]
-STATUSES = ["Completed", "Rejected", "Submitted", "In Progress"]
-STATUS_WEIGHTS = [0.65, 0.20, 0.08, 0.07]
+PRIORITY_WEIGHTS = [0.18, 0.46, 0.28, 0.08]
+STATUSES = ["Resolved", "Rejected", "Open", "In Investigation", "Awaiting Partner"]
+STATUS_WEIGHTS = [0.58, 0.10, 0.09, 0.14, 0.09]
+TERMINAL_STATUSES = {"Resolved", "Rejected"}
 SLA_HOURS = {
-    "Employment Letter": 72,
-    "System Access": 24,
-    "Expense Query": 48,
-    "Workplace Support": 120,
-    "Policy Clarification": 72,
+    "Late Delivery": 12,
+    "Schema Mismatch": 24,
+    "Missing Store Data": 24,
+    "Duplicate Records": 24,
+    "Unexpected Sales Movement": 12,
+    "Unknown Product Codes": 36,
+    "Reference Data Mismatch": 48,
+    "Repeated Submission Failure": 24,
 }
 FIELDS = [
-    "request_id", "requester_ref", "department", "request_type", "priority",
-    "submission_date", "decision_date", "status", "processing_hours", "sla_hours",
+    "case_id", "analyst_ref", "data_partner", "reporting_week", "source_file_name",
+    "owner_team", "issue_type", "priority", "opened_at", "closed_at", "status",
+    "resolution_hours", "sla_hours",
 ]
 
 
@@ -39,36 +52,46 @@ def build_rows(count: int = 120, seed: int = 20260307) -> list[dict[str, str]]:
     rows: list[dict[str, str]] = []
 
     for index in range(1, count + 1):
-        department = rng.choice(list(DEPARTMENTS))
-        request_type = rng.choice(DEPARTMENTS[department])
+        owner_team = rng.choice(list(TEAM_CASE_TYPES))
+        issue_type = rng.choice(TEAM_CASE_TYPES[owner_team])
+        data_partner = rng.choice(list(DATA_PARTNERS))
+        partner_code = DATA_PARTNERS[data_partner]
         priority = rng.choices(PRIORITIES, weights=PRIORITY_WEIGHTS, k=1)[0]
         status = rng.choices(STATUSES, weights=STATUS_WEIGHTS, k=1)[0]
-        submitted_at = start + timedelta(
-            days=rng.randint(0, 174), hours=rng.randint(0, 9), minutes=rng.choice([0, 15, 30, 45])
+        opened_at = start + timedelta(
+            days=rng.randint(0, 174),
+            hours=rng.randint(0, 9),
+            minutes=rng.choice([0, 15, 30, 45]),
         )
+        reporting_week = (opened_at - timedelta(days=opened_at.weekday())).date()
+        iso_year, iso_week, _ = reporting_week.isocalendar()
+        source_file_name = f"{partner_code}_{iso_year}W{iso_week:02d}_sales.csv"
 
-        decision_at: datetime | None = None
-        processing_hours = ""
-        if status in {"Completed", "Rejected"}:
-            base_hours = {"Low": 72, "Medium": 48, "High": 30, "Urgent": 12}[priority]
-            elapsed = max(2, round(rng.gauss(base_hours, max(4, base_hours * 0.45)), 1))
-            decision_at = submitted_at + timedelta(hours=elapsed)
-            processing_hours = f"{elapsed:.1f}"
+        closed_at: datetime | None = None
+        resolution_hours = ""
+        if status in TERMINAL_STATUSES:
+            base_hours = {"Low": 42, "Medium": 28, "High": 18, "Urgent": 8}[priority]
+            elapsed = max(2, round(rng.gauss(base_hours, max(3, base_hours * 0.45)), 1))
+            closed_at = opened_at + timedelta(hours=elapsed)
+            resolution_hours = f"{elapsed:.1f}"
 
         rows.append({
-            "request_id": f"REQ-{index:04d}",
-            "requester_ref": f"USR-{1000 + rng.randint(1, 350):04d}",
-            "department": department,
-            "request_type": request_type,
+            "case_id": f"DQC-{index:04d}",
+            "analyst_ref": f"ANL-{1000 + rng.randint(1, 180):04d}",
+            "data_partner": data_partner,
+            "reporting_week": reporting_week.isoformat(),
+            "source_file_name": source_file_name,
+            "owner_team": owner_team,
+            "issue_type": issue_type,
             "priority": priority,
-            "submission_date": submitted_at.isoformat(sep=" ", timespec="minutes"),
-            "decision_date": decision_at.isoformat(sep=" ", timespec="minutes") if decision_at else "",
+            "opened_at": opened_at.isoformat(sep=" ", timespec="minutes"),
+            "closed_at": closed_at.isoformat(sep=" ", timespec="minutes") if closed_at else "",
             "status": status,
-            "processing_hours": processing_hours,
-            "sla_hours": str(SLA_HOURS[request_type]),
+            "resolution_hours": resolution_hours,
+            "sla_hours": str(SLA_HOURS[issue_type]),
         })
 
-    return sorted(rows, key=lambda row: (row["submission_date"], row["request_id"]))
+    return sorted(rows, key=lambda row: (row["opened_at"], row["case_id"]))
 
 
 def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
@@ -81,7 +104,7 @@ def write_csv(path: Path, rows: list[dict[str, str]]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", nargs="?", default="data/sample_requests.csv")
+    parser.add_argument("output", nargs="?", default="data/sample_cases.csv")
     parser.add_argument("--rows", type=int, default=120)
     parser.add_argument("--seed", type=int, default=20260307)
     args = parser.parse_args()
